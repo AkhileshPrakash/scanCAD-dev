@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "candidate": null,
+  "environment": "AI Studio Node.js 22.24.0 browser preview container (no Rust/OpenCV/Optitex)",
+  "results": [],
+  "summary": "NOT_RUN",
+  "notes": "Physical metrology, native Rust unit/integration tests, ezdxf independent audit, and licensed Optitex PDS 25 imports have NOT been executed."
+}

@@ -1,0 +1,28 @@
+# STATUS.md — scanCAD by Nexvora
+
+- **Repository (Single Source of Truth)**: `https://github.com/AkhileshPrakash/scanCAD`
+- **Candidate commit / snapshot**: `NOT_CREATED` (generated in AI Studio workspace; sync to GitHub to create commit SHA)
+- **Current phase**: `P0` implemented in source (awaiting native Rust build/test verification on local Ubuntu/Windows hosts)
+- **Last accepted phase**: `NONE`
+- **Branding**: `scanCAD by Nexvora` (`scripts/check_branding.sh`: **PASS**)
+- **Licence**: `Apache-2.0` (`<LEGAL_COPYRIGHT_HOLDER_PENDING_CONFIRMATION>`)
+- **Runtime tested platforms**: `NONE` (AI Studio container has Python 3.11.2 & Node.js 22.24.0; NO `rustc`, `cargo`, `clang`, `libopencv-dev`, UVC drivers, or Optitex PDS 25)
+- **Implemented P0/P1-core Rust crates (uncompiled here — `NOT_RUN`)**:
+  - `crates/pattern-core` (brand constants, typed units, canonical model, validation, undo/redo commands)
+  - `crates/project-store` (safe relative paths, atomic sibling temp-file write + backup, recovery)
+  - `crates/capture` (`CaptureSource` trait, `MockCaptureSource`, PNG/JPEG magic-byte + SOF header parser, honest UVC guards)
+  - `crates/calibration` (4-point planar homography solver, 3×3 inverse, held-out checks, sampling guard, configurable printable fiducial SVG target generator)
+  - `crates/vision` (deterministic Otsu threshold, mask generator, contour/feature proposal contracts)
+  - `crates/geometry` (area, perimeter, bbox, point-to-edge projection, self-intersection check, Douglas-Peucker simplification, explicit offset guard)
+  - `crates/apparel-dxf` (separate AAMA/ASTM/Generic R12 ASCII draft writer, unique block sanitizer, validator)
+  - `crates/pipeline` (`CancelToken`, export summary formatter, synthetic `100×200 mm` demo project)
+  - `apps/cli` (`scancad doctor | version | inspect-image | generate-target | demo-export | list-cameras`)
+  - `apps/desktop` (feature-gated `eframe`/`egui` P0 shell scaffold)
+- **Web scaffold status**: Removed (`BUG-002` resolved). Only `metadata.json` remains for AI Studio workspace metadata.
+- **GitHub sync status**: `NOT_RUN_FROM_CONTAINER`
+- **Open blockers**:
+  - Local native Rust compilation & `cargo test --workspace` (`NOT_RUN` in container)
+  - Local upstream audit & `UPSTREAM_LOCK.json` pinning (`P0-T05`)
+  - Python `ezdxf` audit & licensed Optitex PDS 25 import (`NOT_RUN`)
+  - Physical metrology SOP & i3 hardware benchmarks (`NOT_RUN`)
+- **Next action**: See `NEXT_ACTION.md`

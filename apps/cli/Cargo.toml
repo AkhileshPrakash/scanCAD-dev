@@ -1,0 +1,20 @@
+[package]
+name = "scancad-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Deterministic CLI frontend for scanCAD by Nexvora"
+
+[[bin]]
+name = "scancad"
+path = "src/main.rs"
+
+[dependencies]
+scancad-pattern-core = { path = "../../crates/pattern-core" }
+scancad-calibration = { path = "../../crates/calibration" }
+scancad-capture = { path = "../../crates/capture" }
+scancad-apparel-dxf = { path = "../../crates/apparel-dxf" }
+scancad-project-store = { path = "../../crates/project-store" }
+scancad-pipeline = { path = "../../crates/pipeline" }

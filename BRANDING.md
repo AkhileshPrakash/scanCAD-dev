@@ -1,0 +1,16 @@
+# BRANDING.md — scanCAD by Nexvora
+
+## Identity (owner requirements)
+- Exact product name: **scanCAD** (case-sensitive).
+- Official attribution and publisher credit: **Nexvora** (finalized by owner; supersedes earlier draft spelling).
+- Display lockup: **scanCAD by Nexvora**.
+- Repository name: scanCAD; executable/package names: scancad where platform conventions require lowercase.
+- Logo: owner will provide artwork later. Reserve an asset location such as assets/branding/logo.svg or logo.png and a text-only fallback. Do not generate an official logo or use third-party logo assets. Document supported format/size and verify actual supplied rights before redistribution.
+- Copyright holder: `<LEGAL_COPYRIGHT_HOLDER_PENDING_CONFIRMATION>` until the owner confirms the exact legal rights holder name. Do not fabricate legal entity, registration or trademark ownership. Preserve authors and upstream contributor attributions.
+
+## Open-source and attribution
+The owner requests an open-source project with protected original author attribution and official branding. Recommend Apache License 2.0 for original code, pending owner approval and licence compatibility audit. Preserve required copyright/licence/NOTICE attribution in redistribution and distinguish modified versions. Keep third-party notices intact. Source-code licence does not require a permanent visual logo in forks; open-source rights include modification. Do not add restrictions requiring forks to retain the GUI logo or prohibiting legitimate changes to source. Do not falsely claim that modification is technically impossible. Use separate trademark/brand policy for official marks; no implied endorsement or false official identity. Accurate attribution and lawful descriptive references are allowed. Brand permissions must be defined by the owner and subject to applicable law; do not claim registration or use registered symbol without verified registration. If the owner wants to prevent modified forks or require identical branding in every fork, that is not equivalent to standard open-source distribution. No DRM or forced online brand checks.
+Reference: https://apache.org/licenses/LICENSE-2.0.html (sections 4 and 6); https://opensource.org/faq ; https://opensource.org/licenses/common-reasons-for-rejection-of-licenses
+
+## Implementation
+In official releases use consistent brand constants and package metadata. Show scanCAD in window title, splash text if present, about screen and installer, with “by Nexvora” in About and relevant official branding. README, Cargo package metadata, desktop entry, installer publisher (subject to confirmed identity), release manifest, user manual, NOTICE and AUTHORS must consistently credit original creator and preserve required third-party credits. Do not embed branding watermarks into user DXF geometry or photos. Include TRADEMARKS.md documenting intended brand policy after owner review. Configure optional logo with text fallback; support SVG or PNG as appropriate for UI/packaging. Add branding checks to official release CI: exact name/credit, no stale product name, no fabricated logo, notices included. Check official builds only; do not obstruct legitimate forks. Tests remain NOT_RUN until executed.

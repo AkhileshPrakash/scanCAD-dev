@@ -1,0 +1,16 @@
+[package]
+name = "scancad-vision"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Bounded image segmentation, contour hierarchy, and feature proposal interfaces for scanCAD by Nexvora"
+
+[features]
+default = []
+opencv-vision = [] # Enable locally once OpenCV 4.x is audited in UPSTREAM_LOCK.json
+
+[dependencies]
+scancad-pattern-core = { path = "../pattern-core" }
+scancad-calibration = { path = "../calibration" }

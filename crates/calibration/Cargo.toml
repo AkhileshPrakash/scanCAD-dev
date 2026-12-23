@@ -1,0 +1,15 @@
+[package]
+name = "scancad-calibration"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Configurable camera profiles, planar homography, quality gating, and printable calibration targets for scanCAD by Nexvora"
+
+[features]
+default = []
+opencv-calib = [] # Enable locally once OpenCV 4.x + clang are verified in UPSTREAM_LOCK.json
+
+[dependencies]
+scancad-pattern-core = { path = "../pattern-core" }

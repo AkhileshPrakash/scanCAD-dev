@@ -1,0 +1,29 @@
+# Rust build outputs
+/target/
+**/*.rs.bk
+*.pdb
+
+# Python QA virtualenv (never bundled)
+/.venv/
+__pycache__/
+*.py[cod]
+
+# Local private data & authorized fixtures (NEVER commit to public repo)
+/tests/fixtures/authorized_local/*
+!/tests/fixtures/authorized_local/.gitkeep
+*.pds
+*.local.json
+.env
+.env.*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# AI Studio internal metadata
+/.aistudio/
+
+# Release artifacts
+/dist-release/

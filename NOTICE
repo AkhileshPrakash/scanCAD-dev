@@ -1,0 +1,12 @@
+scanCAD by Nexvora
+Copyright <YEAR_PENDING> <LEGAL_COPYRIGHT_HOLDER_PENDING_CONFIRMATION>
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+Official product name: scanCAD
+Official developer/publisher credit: Nexvora
+Display lockup: scanCAD by Nexvora
+
+Third-party notices:
+No third-party source code has been bundled into native Rust crates yet.
+As dependencies are pinned and audited in UPSTREAM_LOCK.json and THIRD_PARTY_NOTICES,
+their required copyright, licence, and NOTICE texts must be appended here verbatim.

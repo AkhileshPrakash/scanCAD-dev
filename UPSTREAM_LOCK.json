@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "upstreams": [],
+  "audit_status": "NOT_RUN",
+  "notes": "No upstream native repositories or FashionCraft source files have been cloned, pinned, or audited in this container. Never populate commit SHAs with fabricated values."
+}

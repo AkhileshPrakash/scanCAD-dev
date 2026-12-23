@@ -1,0 +1,11 @@
+[package]
+name = "scancad-pattern-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Pure Rust domain types, branding constants, units, validation, and undo/redo commands for scanCAD by Nexvora"
+
+[dependencies]
+# Zero external dependencies in P0 so core compiles cleanly offline on any stable Rust host.

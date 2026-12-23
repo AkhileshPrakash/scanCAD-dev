@@ -1,0 +1,5 @@
+{
+  "name": "scanCAD by Nexvora",
+  "description": "Offline-capable browser preview workbench for calibrated textile pattern digitizing, CAD geometry editing, draft AAMA/ASTM DXF export, and project specification traceability.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,11 @@
+[package]
+name = "scancad-project-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Safe relative-path validation, atomic writes, and recovery helpers for scanCAD by Nexvora"
+
+[dependencies]
+scancad-pattern-core = { path = "../pattern-core" }

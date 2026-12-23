@@ -1,0 +1,5 @@
+# P0 template: confirm and pin exact tested stable patch version on the local build host.
+# Never fabricate an unverified toolchain version or commit hash.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

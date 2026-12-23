@@ -1,0 +1,15 @@
+[package]
+name = "scancad-geometry"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Topology checks, measurements, corner-preserving simplification, and curve fitting interfaces for scanCAD by Nexvora"
+
+[features]
+default = []
+kurbo-fit = [] # Enable locally once kurbo version is verified in UPSTREAM_LOCK.json
+
+[dependencies]
+scancad-pattern-core = { path = "../pattern-core" }

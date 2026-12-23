@@ -1,0 +1,17 @@
+[package]
+name = "scancad-capture"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Modular capture source abstraction, immutable file import, and feature-gated UVC adapters for scanCAD by Nexvora"
+
+[features]
+default = []
+uvc-opencv = [] # Enable locally after OpenCV videoio + OS camera test
+uvc-windows-mf = [] # Optional Windows Media Foundation backend
+uvc-linux-v4l2 = [] # Optional Linux V4L2 backend
+
+[dependencies]
+scancad-pattern-core = { path = "../pattern-core" }
