@@ -19,14 +19,18 @@ pub fn build_synthetic_demo_project() -> Project {
         source_id: None,
         transform_id: None,
         name: "REF_RECT_100x200".to_string(),
+        style_code: "REF-P1".to_string(),
         size: "TEST".to_string(),
         quantity: 1,
         material: "Synthetic Calibration".to_string(),
+        side: scancad_pattern_core::PieceSide::Unspecified,
         on_fold: false,
+        fold_edge_index: None,
         boundary_role: BoundaryRole::Cut,
         raw_contour: pts.clone(),
         cut_boundary: ContourPath::from_polyline(&pts, true),
         sew_boundary: None,
+        edge_seam_allowances: Vec::new(),
         holes: Vec::new(),
         internal_lines: Vec::new(),
         notches: vec![Notch {
@@ -51,7 +55,9 @@ pub fn build_synthetic_demo_project() -> Project {
             status: FeatureStatus::Confirmed,
         }),
         evidence: EvidenceSource::Synthetic,
-        provenance_note: "Synthetic gold reference fixture (NOT a digitized physical pattern).".to_string(),
+        provenance_note: "Synthetic gold reference fixture (NOT a digitized physical pattern)."
+            .to_string(),
+        operator_notes: "Early P1 Optitex PDS 25 reference check sample.".to_string(),
         review_state: FeatureStatus::Proposed,
     });
     project

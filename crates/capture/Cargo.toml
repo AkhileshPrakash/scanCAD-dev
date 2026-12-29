@@ -15,3 +15,6 @@ uvc-linux-v4l2 = [] # Optional Linux V4L2 backend
 
 [dependencies]
 scancad-pattern-core = { path = "../pattern-core" }
+png = "=0.18.1"
+zune-jpeg = "=0.5.19"
+zune-core = "=0.5.6"

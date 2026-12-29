@@ -7,6 +7,15 @@ Official developer/publisher credit: Nexvora
 Display lockup: scanCAD by Nexvora
 
 Third-party notices:
-No third-party source code has been bundled into native Rust crates yet.
-As dependencies are pinned and audited in UPSTREAM_LOCK.json and THIRD_PARTY_NOTICES,
-their required copyright, licence, and NOTICE texts must be appended here verbatim.
+The compiled Linux release binaries (scancad, scancad-desktop) resolve 292
+external Rust crates locked in Cargo.lock (302 total packages including the
+10 scanCAD workspace crates). Their declared SPDX license expressions and
+repository URLs are listed in THIRD_PARTY_NOTICES.md.
+
+Two dual-licensed crates offer Apache-2.0 / MIT options alongside optional
+copyleft licenses:
+- r-efi 7.2.0: MIT OR Apache-2.0 OR LGPL-2.1-or-later (Apache-2.0/MIT selected)
+- self_cell 1.3.0: Apache-2.0 OR GPL-2.0-only (Apache-2.0 selected)
+
+Formal legal review prior to commercial or production distribution remains
+open in RELEASE_GATE.md alongside <LEGAL_COPYRIGHT_HOLDER_PENDING_CONFIRMATION>.

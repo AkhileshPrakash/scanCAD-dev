@@ -15,6 +15,13 @@ path = "src/main.rs"
 scancad-pattern-core = { path = "../../crates/pattern-core" }
 scancad-calibration = { path = "../../crates/calibration" }
 scancad-capture = { path = "../../crates/capture" }
+scancad-geometry = { path = "../../crates/geometry" }
 scancad-apparel-dxf = { path = "../../crates/apparel-dxf" }
 scancad-project-store = { path = "../../crates/project-store" }
 scancad-pipeline = { path = "../../crates/pipeline" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+scancad-capture-linux = { path = "../../crates/capture-linux" }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+scancad-capture-windows = { path = "../../crates/capture-windows" }

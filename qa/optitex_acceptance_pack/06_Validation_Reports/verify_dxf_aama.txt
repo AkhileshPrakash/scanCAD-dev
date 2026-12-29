@@ -1,0 +1,9 @@
+file: qa/optitex_acceptance_pack/01_Single_Garments_AAMA/ref_rect_100x200_aama.dxf
+ezdxf_version: 1.4.5
+dialect: generic | dxfversion: AC1009
+audit_errors: 0 | audit_fixes: 0 | strict: False
+piece_blocks: 1 -> ['REF_RECT_100X200']
+modelspace_inserts: 1
+layers_seen: ['1', '19', '4', '7']
+bounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)
+world_bounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)

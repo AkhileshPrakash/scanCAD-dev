@@ -1,16 +1,24 @@
-# scanCAD by Nexvora — AI engineering handoff v3 — brand revision
-23 December 2026 | Documentation-only starter kit | No software or tests have been executed.
-Mission: build an original offline Rust-first industrial textile pattern digitizer, with Optitex PDS 25 apparel DXF exchange and camera/phone capture.
-This is a new expanded deliverable. The user intends Google AI Studio as primary source-generation tool and local machines for actual compilation, device tests and independent QA.
+# scanCAD by Nexvora — Offline Native Rust Pattern Digitizer (`0.1.0-alpha.0` Preview)
 
-## Start here (human)
-1. Upload the single AI_STUDIO_COMPLETE_SPEC.md to AI Studio or supply this documentation pack's Markdown files. If an upload format is not accepted, paste START_AI_STUDIO.md and supply the specification in sections. Do not assume the archive can be imported as a runnable project.
-2. Ask AI Studio to create an original Rust workspace from the specification, initially completing Phase 0 and the first vertical slice. Require the agent to maintain files and status, then progress phase by phase. Export source ZIP or GitHub snapshot as available.
-3. Create a private Git repository named scanCAD if needed, only with user authorization. Import generated sources into an isolated checkout. Keep docs in the repository; never replace working source with the documentation-only archive.
-4. Compile/run on Windows and Ubuntu using local Antigravity/Codex; send exact failures back to AI Studio. Use independent Codex QA after each milestone. Repeat until required tests pass.
-5. Use the physical station and licensed Optitex PDS 25 before claiming validated accuracy or compatibility.
-6. Keep the Git repository as authoritative, inspect diffs when syncing, and use an explicit source commit for each build. No publication unless the owner requests it.
+**scanCAD by Nexvora** is an offline, pure-Rust (`#![forbid(unsafe_code)]`) industrial textile pattern digitizer with an `eframe 0.38.1` / `egui 0.38.1` desktop GUI, a 23-command CLI (`scancad`), bounded-memory JPEG/PNG/PGM photo import (with EXIF 1–8 orientation), 4-fiducial homography calibration, AAMA/ASTM/Generic R12 DXF export with built-in self-audit, and deterministic QA acceptance fixtures.
 
-## Read order (AI)
-START_AI_STUDIO.md -> BRANDING.md -> AGENTS.md -> docs/01_PRODUCT_REQUIREMENTS.md -> docs/02_ARCHITECTURE_CONTRACTS.md -> docs/03_CAPTURE_DRIVERS_PHONE.md -> docs/04_METROLOGY_VISION.md -> docs/05_APPAREL_DXF.md -> docs/06_UI_OPERATOR_WORKFLOW.md -> docs/07_REPOSITORIES_REFERENCES.md -> docs/08_EXECUTION_PHASES.md -> docs/09_TEST_ACCEPTANCE.md -> docs/10_BUILD_RELEASE.md -> docs/11_HANDOFF_TEMPLATES.md. docs/12_PREVIOUS_CORE_BLUEPRINT.md is supporting earlier research; newer documents override any conflicts. Phone file transfer is mandatory V1; native UVC phone capture only where supported; companion app is a separately gated optional extension. LAN transfer is optional and opt-in, never required by core. No cloud AI at runtime.
-The single specification concatenates these documents for AI Studio; the ZIP is for humans and agents with filesystem access. Each contains the same content. templates are documentation, not completed results.
+> **Disposition: PREVIEW — NOT PRODUCTION / FACTORY-CERTIFIED.**
+> Exports remain labeled `DRAFT_UNCALIBRATED` / `Provisional` until external hardware, live desktop, Windows, OpenCV C++, physical metrology, and licensed Optitex PDS 25 gates pass `RELEASE_GATE.md`.
+
+## Verified Checkpoint (`rustc 1.100.1`, `Cargo.lock` 302 packages)
+- `cargo fmt --all -- --check`: **PASS** (`0` diffs)
+- `cargo clippy` (workspace + `gui-eframe`): **PASS** (`0` code warnings)
+- Release tests: **`94/94` PASS** (`89` workspace + `5` additional `gui-eframe`), plus OpenCV adapter-boundary feature-gate tests (`9/9` + `9/9`)
+- WCAG graphical contrast check (`scancad check-contrast`): **`27/27` PASS**
+- Independent `ezdxf 1.4.5 --strict`: **PASS** (`0` errors, `0` fixes across all 5 CLI & acceptance-kit DXFs)
+- Linux x86_64 packages: `dist/scancad_0.1.0-alpha.0_amd64.deb`, `dist/scanCAD-0.1.0-alpha.0-linux-x86_64-portable.tar.gz`, reproducible `dist/scanCAD-0.1.0-alpha.0-source.tar.gz`, `dist/SHA256SUMS.txt`
+
+## Quickstart
+See **`INSTALL.md`** for `.deb` install, portable extraction, checksum verification, CLI commands, and local Ubuntu/Windows build-from-source scripts (`scripts/qualify_local.sh`, `scripts/qualify_local.ps1`).
+Third-party crate licenses are recorded in **`THIRD_PARTY_NOTICES.md`** and **`NOTICE`**.
+
+## Key Documentation Read Order
+`START_AI_STUDIO.md` → `BRANDING.md` → `AGENTS.md` → `STATUS.md` → `NEXT_ACTION.md` → `RELEASE_GATE.md` → `HANDOFF.md` → `docs/01_PRODUCT_REQUIREMENTS.md` through `docs/12_PREVIOUS_CORE_BLUEPRINT.md`.
+
+Original repository protection rule: ongoing development targets private **`scanCAD-dev`**; keep official `scanCAD` (`main`) protected without force pushes.
+

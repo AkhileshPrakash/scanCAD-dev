@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="297.0mm" height="210.0mm" viewBox="0 0 297.0 210.0">
+  <title>scanCAD by Nexvora — Sheet 1: 1:1 Asymmetric Reference Pattern (A4 Landscape)</title>
+  <rect x="0" y="0" width="297.0" height="210.0" fill="#ffffff"/>
+  <rect x="18.50" y="20.00" width="260.00" height="170.00" fill="none" stroke="#999999" stroke-width="0.25" stroke-dasharray="2,2"/>
+
+  <text x="148.5" y="14.0" font-family="sans-serif" font-size="4.4" font-weight="bold" text-anchor="middle" fill="#000000">scanCAD by Nexvora — SHEET 1: 1:1 ASYMMETRIC REFERENCE PATTERN (DRAFT_UNVERIFIED_PROVISIONAL)</text>
+  <text x="148.5" y="19.5" font-family="sans-serif" font-size="3.1" font-weight="bold" text-anchor="middle" fill="#b00020">PRINT AT 100% / ACTUAL SIZE — DO NOT FIT TO PAGE — MEASURE BOTH 100.0 mm BARS BEFORE USE</text>
+  <text x="148.5" y="24.2" font-family="sans-serif" font-size="2.6" text-anchor="middle" fill="#333333">A4 Landscape (297.0 x 210.0 mm) | Fiducial span: 260.0 x 170.0 mm (diagonal 310.644 mm) | Piece: REF_ASYM_160X110 (160.0 x 110.0 mm)</text>
+
+  <!-- Cut boundary (solid black) -->
+  <path d="M 55.000 154.000 L 215.000 154.000 L 215.000 94.000 C 215.000 66.386 192.614 44.000 165.000 44.000 L 85.000 44.000 L 55.000 74.000 Z" fill="#f4f6f8" stroke="#000000" stroke-width="0.45"/>
+
+  <!-- Internal stitch/fold guide I1 (dashed blue) -->
+  <line x1="85.000" y1="74.000" x2="165.000" y2="74.000" stroke="#0b57d0" stroke-width="0.35" stroke-dasharray="3,1.5"/>
+  <text x="125.000" y="71.500" font-family="sans-serif" font-size="2.4" text-anchor="middle" fill="#0b57d0">I1 internal 80.0 mm</text>
+
+  <!-- V-notches N1 (bottom) and N2 (left) -->
+  <polyline points="132.000,154.000 135.000,149.000 138.000,154.000" fill="none" stroke="#c5221f" stroke-width="0.4"/>
+  <text x="135.000" y="146.800" font-family="sans-serif" font-size="2.2" text-anchor="middle" fill="#c5221f">N1 (6x5)</text>
+  <polyline points="55.000,116.500 59.000,114.000 55.000,111.500" fill="none" stroke="#c5221f" stroke-width="0.4"/>
+  <text x="61.000" y="114.800" font-family="sans-serif" font-size="2.2" text-anchor="start" fill="#c5221f">N2 (5x4)</text>
+
+  <!-- Cutout hole H1 (diameter 12.0 mm) -->
+  <circle cx="100.000" cy="99.000" r="6.000" fill="#ffffff" stroke="#000000" stroke-width="0.4"/>
+  <line x1="97.000" y1="99.000" x2="103.000" y2="99.000" stroke="#000000" stroke-width="0.25"/>
+  <line x1="100.000" y1="102.000" x2="100.000" y2="96.000" stroke="#000000" stroke-width="0.25"/>
+  <text x="100.000" y="90.800" font-family="sans-serif" font-size="2.3" text-anchor="middle" fill="#000000">H1 Ø12.0 (45,55)</text>
+
+  <!-- Drill point D1 = exact arc center (110, 60) -->
+  <circle cx="165.000" cy="94.000" r="1.200" fill="none" stroke="#006b3c" stroke-width="0.35"/>
+  <line x1="161.500" y1="94.000" x2="168.500" y2="94.000" stroke="#006b3c" stroke-width="0.28"/>
+  <line x1="165.000" y1="97.500" x2="165.000" y2="90.500" stroke="#006b3c" stroke-width="0.28"/>
+  <line x1="165.000" y1="94.000" x2="200.355" y2="58.645" stroke="#006b3c" stroke-width="0.22" stroke-dasharray="1.5,1.5"/>
+  <text x="165.000" y="101.000" font-family="sans-serif" font-size="2.2" text-anchor="middle" fill="#006b3c">D1 (110,60) / R=50.0</text>
+  <text x="185.000" y="70.500" font-family="sans-serif" font-size="2.2" text-anchor="start" fill="#006b3c">R=50.0</text>
+
+  <!-- Directed grainline G1 (100.0 mm, 0.0 deg) -->
+  <line x1="80.000" y1="132.000" x2="180.000" y2="132.000" stroke="#006b3c" stroke-width="0.4"/>
+  <polyline points="176.000,130.000 180.000,132.000 176.000,134.000" fill="none" stroke="#006b3c" stroke-width="0.4"/>
+  <text x="130.000" y="129.200" font-family="sans-serif" font-size="2.4" text-anchor="middle" fill="#006b3c">G1 grainline 100.0 mm (0.0 deg)</text>
+
+  <!-- Dimension annotations -->
+  <text x="135.000" y="158.500" font-family="sans-serif" font-size="2.6" font-weight="bold" text-anchor="middle" fill="#000000">160.0 mm</text>
+  <text x="125.000" y="41.000" font-family="sans-serif" font-size="2.6" font-weight="bold" text-anchor="middle" fill="#000000">80.0 mm</text>
+  <text x="50.500" y="114.000" font-family="sans-serif" font-size="2.5" font-weight="bold" text-anchor="middle" fill="#000000" transform="rotate(-90 50.500 114.000)">80.0 mm</text>
+  <text x="219.500" y="124.000" font-family="sans-serif" font-size="2.5" font-weight="bold" text-anchor="middle" fill="#000000" transform="rotate(-90 219.500 124.000)">60.0 mm</text>
+  <text x="65.000" y="55.000" font-family="sans-serif" font-size="2.3" text-anchor="end" fill="#000000">45 deg bevel 42.426 mm</text>
+  <text x="205.000" y="50.000" font-family="sans-serif" font-size="2.3" text-anchor="start" fill="#000000">Arc R50.0, L=78.540</text>
+  <text x="205.000" y="54.000" font-family="sans-serif" font-size="2.1" text-anchor="start" fill="#444444">(chord 70.711 mm)</text>
+  <text x="115.000" y="114.000" font-family="sans-serif" font-size="2.9" font-weight="bold" fill="#222222">REF_ASYM_160X110</text>
+  <text x="115.000" y="118.500" font-family="sans-serif" font-size="2.1" fill="#444444">Perimeter 500.966 mm | Area 16613.5 mm^2</text>
+
+  <!-- Scale bars -->
+  <line x1="40.00" y1="182.00" x2="140.00" y2="182.00" stroke="#000000" stroke-width="0.5"/>
+  <rect x="40.00" y="179.80" width="10.00" height="2.20" fill="#000000"/>
+  <rect x="60.00" y="179.80" width="10.00" height="2.20" fill="#000000"/>
+  <rect x="80.00" y="179.80" width="10.00" height="2.20" fill="#000000"/>
+  <rect x="100.00" y="179.80" width="10.00" height="2.20" fill="#000000"/>
+  <rect x="120.00" y="179.80" width="10.00" height="2.20" fill="#000000"/>
+  <rect x="40.00" y="179.80" width="100.00" height="2.20" fill="none" stroke="#000000" stroke-width="0.25"/>
+  <line x1="40.00" y1="182.00" x2="40.00" y2="186.20" stroke="#000000" stroke-width="0.35"/>
+  <text x="40.00" y="189.00" font-family="sans-serif" font-size="2.5" text-anchor="middle" fill="#000000">0</text>
+  <line x1="50.00" y1="182.00" x2="50.00" y2="184.80" stroke="#000000" stroke-width="0.35"/>
+  <text x="50.00" y="187.60" font-family="sans-serif" font-size="2.5" text-anchor="middle" fill="#000000">10</text>
+  <line x1="65.00" y1="182.00" x2="65.00" y2="184.80" stroke="#000000" stroke-width="0.35"/>
+  <text x="65.00" y="187.60" font-family="sans-serif" font-size="2.5" text-anchor="middle" fill="#000000">25</text>
+  <line x1="90.00" y1="182.00" x2="90.00" y2="186.20" stroke="#000000" stroke-width="0.35"/>
+  <text x="90.00" y="189.00" font-family="sans-serif" font-size="2.5" text-anchor="middle" fill="#000000">50</text>
+  <line x1="115.00" y1="182.00" x2="115.00" y2="184.80" stroke="#000000" stroke-width="0.35"/>
+  <text x="115.00" y="187.60" font-family="sans-serif" font-size="2.5" text-anchor="middle" fill="#000000">75</text>
+  <line x1="140.00" y1="182.00" x2="140.00" y2="186.20" stroke="#000000" stroke-width="0.35"/>
+  <text x="140.00" y="189.00" font-family="sans-serif" font-size="2.5" text-anchor="middle" fill="#000000">100</text>
+  <text x="90.00" y="178.40" font-family="sans-serif" font-size="2.7" font-weight="bold" text-anchor="middle" fill="#000000">100.0 mm HORIZONTAL CHECK BAR (tolerance &lt;= 1.0 mm)</text>
+  <line x1="258.00" y1="162.00" x2="258.00" y2="62.00" stroke="#000000" stroke-width="0.5"/>
+  <line x1="254.00" y1="162.00" x2="258.00" y2="162.00" stroke="#000000" stroke-width="0.35"/>
+  <text x="252.80" y="162.90" font-family="sans-serif" font-size="2.5" text-anchor="end" fill="#000000">0</text>
+  <line x1="255.50" y1="137.00" x2="258.00" y2="137.00" stroke="#000000" stroke-width="0.35"/>
+  <text x="254.30" y="137.90" font-family="sans-serif" font-size="2.5" text-anchor="end" fill="#000000">25</text>
+  <line x1="254.00" y1="112.00" x2="258.00" y2="112.00" stroke="#000000" stroke-width="0.35"/>
+  <text x="252.80" y="112.90" font-family="sans-serif" font-size="2.5" text-anchor="end" fill="#000000">50</text>
+  <line x1="255.50" y1="87.00" x2="258.00" y2="87.00" stroke="#000000" stroke-width="0.35"/>
+  <text x="254.30" y="87.90" font-family="sans-serif" font-size="2.5" text-anchor="end" fill="#000000">75</text>
+  <line x1="254.00" y1="62.00" x2="258.00" y2="62.00" stroke="#000000" stroke-width="0.35"/>
+  <text x="252.80" y="62.90" font-family="sans-serif" font-size="2.5" text-anchor="end" fill="#000000">100</text>
+  <text x="262.50" y="112.00" font-family="sans-serif" font-size="2.6" font-weight="bold" text-anchor="middle" fill="#000000" transform="rotate(-90 262.50 112.00)">100.0 mm VERTICAL CHECK BAR</text>
+
+  <!-- Four corner fiducials -->
+  <rect x="12.50" y="184.00" width="12.00" height="12.00" fill="#111111"/>
+  <line x1="12.50" y1="190.00" x2="24.50" y2="190.00" stroke="#ffffff" stroke-width="0.35"/>
+  <line x1="18.50" y1="184.00" x2="18.50" y2="196.00" stroke="#ffffff" stroke-width="0.35"/>
+  <circle cx="18.50" cy="190.00" r="1.40" fill="none" stroke="#ffffff" stroke-width="0.35"/>
+  <text x="18.50" y="199.40" font-family="sans-serif" font-size="2.6" text-anchor="middle" fill="#111111">F0_BL</text>
+  <rect x="272.50" y="184.00" width="12.00" height="12.00" fill="#111111"/>
+  <line x1="272.50" y1="190.00" x2="284.50" y2="190.00" stroke="#ffffff" stroke-width="0.35"/>
+  <line x1="278.50" y1="184.00" x2="278.50" y2="196.00" stroke="#ffffff" stroke-width="0.35"/>
+  <circle cx="278.50" cy="190.00" r="1.40" fill="none" stroke="#ffffff" stroke-width="0.35"/>
+  <text x="278.50" y="199.40" font-family="sans-serif" font-size="2.6" text-anchor="middle" fill="#111111">F1_BR</text>
+  <rect x="272.50" y="14.00" width="12.00" height="12.00" fill="#111111"/>
+  <line x1="272.50" y1="20.00" x2="284.50" y2="20.00" stroke="#ffffff" stroke-width="0.35"/>
+  <line x1="278.50" y1="14.00" x2="278.50" y2="26.00" stroke="#ffffff" stroke-width="0.35"/>
+  <circle cx="278.50" cy="20.00" r="1.40" fill="none" stroke="#ffffff" stroke-width="0.35"/>
+  <text x="278.50" y="29.40" font-family="sans-serif" font-size="2.6" text-anchor="middle" fill="#111111">F2_TR</text>
+  <rect x="12.50" y="14.00" width="12.00" height="12.00" fill="#111111"/>
+  <line x1="12.50" y1="20.00" x2="24.50" y2="20.00" stroke="#ffffff" stroke-width="0.35"/>
+  <line x1="18.50" y1="14.00" x2="18.50" y2="26.00" stroke="#ffffff" stroke-width="0.35"/>
+  <circle cx="18.50" cy="20.00" r="1.40" fill="none" stroke="#ffffff" stroke-width="0.35"/>
+  <text x="18.50" y="29.40" font-family="sans-serif" font-size="2.6" text-anchor="middle" fill="#111111">F3_TL</text>
+
+  <text x="152.0" y="182.5" font-family="sans-serif" font-size="2.2" fill="#444444">Check diagonals: F0-F2 = F1-F3 = 310.644 mm | H1-D1 = 65.192 mm | Origin (0,0) = piece BL corner</text>
+</svg>

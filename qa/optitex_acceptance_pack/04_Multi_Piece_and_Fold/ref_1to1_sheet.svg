@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- scanCAD by Nexvora | LABEL=DRAFT_UNCALIBRATED | SCALE=1:1 mm | PROJECT=prj_synth_p0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="140.000mm" height="260.000mm" viewBox="0 0 140.000 260.000">
+  <title>scanCAD by Nexvora — Synthetic Reference 100x200 (DRAFT_UNCALIBRATED)</title>
+  <g id="piece_REF_RECT_100x200" data-size="TEST" data-qty="1">
+    <polygon points="20.000,220.000 120.000,220.000 120.000,20.000 20.000,20.000" fill="none" stroke="#0A7B5A" stroke-width="0.4"/>
+    <polyline points="73.000,220.000 70.000,214.000 67.000,220.000" fill="none" stroke="#B57400" stroke-width="0.35"/>
+    <line data-role="grain" x1="45.000" y1="180.000" x2="45.000" y2="60.000" stroke="#761E98" stroke-width="0.35"/>
+  </g>
+  <line x1="20.000" y1="250.000" x2="120.000" y2="250.000" stroke="#000000" stroke-width="0.6"/>
+  <text x="20.000" y="248.000" font-family="monospace" font-size="4" fill="#000000">100.0 mm scale bar · DRAFT_UNCALIBRATED</text>
+</svg>

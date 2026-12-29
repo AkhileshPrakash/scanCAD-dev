@@ -1,0 +1,14 @@
+[package]
+name = "scancad-capture-linux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Isolated Linux V4L2 camera capture FFI adapter for scanCAD by Nexvora"
+
+[dependencies]
+scancad-capture = { path = "../capture" }
+
+[build-dependencies]
+cc = "=1.15.0"

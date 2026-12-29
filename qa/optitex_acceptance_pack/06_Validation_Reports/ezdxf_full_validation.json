@@ -1,0 +1,182 @@
+{
+  "ezdxf_version": "1.4.5",
+  "total": 25,
+  "passed": 25,
+  "results": [
+    {
+      "file": "01_Single_Garments_AAMA/asymmetric_cutout_aama.dxf",
+      "dialect": "aama",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/01_Single_Garments_AAMA/asymmetric_cutout_aama.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '11', '19', '7']\nbounds_mm: [0.0, 0.0, 257.0, 238.0] (257.000 x 238.000 mm)\nworld_bounds_mm: [36.5, 36.5, 293.5, 274.5] (257.000 x 238.000 mm)"
+    },
+    {
+      "file": "01_Single_Garments_AAMA/bodice_back_aama.dxf",
+      "dialect": "aama",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/01_Single_Garments_AAMA/bodice_back_aama.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '11', '19', '7', '8']\nbounds_mm: [0.0, 0.0, 175.0, 339.0] (175.000 x 339.000 mm)\nworld_bounds_mm: [36.5, 35.5, 211.5, 374.5] (175.000 x 339.000 mm)"
+    },
+    {
+      "file": "01_Single_Garments_AAMA/bodice_front_aama.dxf",
+      "dialect": "aama",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/01_Single_Garments_AAMA/bodice_front_aama.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '11', '19', '7', '8']\nbounds_mm: [0.0, 0.0, 180.0, 339.0] (180.000 x 339.000 mm)\nworld_bounds_mm: [36.5, 35.5, 216.5, 374.5] (180.000 x 339.000 mm)"
+    },
+    {
+      "file": "01_Single_Garments_AAMA/collar_aama.dxf",
+      "dialect": "aama",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/01_Single_Garments_AAMA/collar_aama.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '19', '7']\nbounds_mm: [0.0, 0.0, 322.0, 76.0] (322.000 x 76.000 mm)\nworld_bounds_mm: [37.5, 36.5, 359.5, 112.5] (322.000 x 76.000 mm)"
+    },
+    {
+      "file": "01_Single_Garments_AAMA/pocket_aama.dxf",
+      "dialect": "aama",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/01_Single_Garments_AAMA/pocket_aama.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '11', '13', '19', '7', '8']\nbounds_mm: [0.0, 0.0, 109.5, 119.25] (109.500 x 119.250 mm)\nworld_bounds_mm: [27.375, 26.625, 136.875, 145.875] (109.500 x 119.250 mm)"
+    },
+    {
+      "file": "01_Single_Garments_AAMA/ref_rect_100x200_aama.dxf",
+      "dialect": "aama",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/01_Single_Garments_AAMA/ref_rect_100x200_aama.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['REF_RECT_100X200']\nmodelspace_inserts: 1\nlayers_seen: ['1', '19', '4', '7']\nbounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)\nworld_bounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)"
+    },
+    {
+      "file": "01_Single_Garments_AAMA/shorts_front_aama.dxf",
+      "dialect": "aama",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/01_Single_Garments_AAMA/shorts_front_aama.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '11', '19', '4', '7']\nbounds_mm: [0.0, 0.0, 235.0, 264.0] (235.000 x 264.000 mm)\nworld_bounds_mm: [36.5, 35.5, 271.5, 299.5] (235.000 x 264.000 mm)"
+    },
+    {
+      "file": "01_Single_Garments_AAMA/sleeve_aama.dxf",
+      "dialect": "aama",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/01_Single_Garments_AAMA/sleeve_aama.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '19', '4', '7']\nbounds_mm: [0.0, 0.0, 250.0, 364.0] (250.000 x 364.000 mm)\nworld_bounds_mm: [36.5, 35.5, 286.5, 399.5] (250.000 x 364.000 mm)"
+    },
+    {
+      "file": "02_Single_Garments_ASTM/asymmetric_cutout_astm.dxf",
+      "dialect": "astm",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/02_Single_Garments_ASTM/asymmetric_cutout_astm.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '11', '15', '7']\nbounds_mm: [0.0, 0.0, 257.0, 238.0] (257.000 x 238.000 mm)\nworld_bounds_mm: [36.5, 36.5, 293.5, 274.5] (257.000 x 238.000 mm)"
+    },
+    {
+      "file": "02_Single_Garments_ASTM/bodice_back_astm.dxf",
+      "dialect": "astm",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/02_Single_Garments_ASTM/bodice_back_astm.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '11', '15', '7', '8']\nbounds_mm: [0.0, 0.0, 175.0, 339.0] (175.000 x 339.000 mm)\nworld_bounds_mm: [36.5, 35.5, 211.5, 374.5] (175.000 x 339.000 mm)"
+    },
+    {
+      "file": "02_Single_Garments_ASTM/bodice_front_astm.dxf",
+      "dialect": "astm",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/02_Single_Garments_ASTM/bodice_front_astm.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '11', '15', '7', '8']\nbounds_mm: [0.0, 0.0, 180.0, 339.0] (180.000 x 339.000 mm)\nworld_bounds_mm: [36.5, 35.5, 216.5, 374.5] (180.000 x 339.000 mm)"
+    },
+    {
+      "file": "02_Single_Garments_ASTM/collar_astm.dxf",
+      "dialect": "astm",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/02_Single_Garments_ASTM/collar_astm.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '15', '7']\nbounds_mm: [0.0, 0.0, 322.0, 76.0] (322.000 x 76.000 mm)\nworld_bounds_mm: [37.5, 36.5, 359.5, 112.5] (322.000 x 76.000 mm)"
+    },
+    {
+      "file": "02_Single_Garments_ASTM/pocket_astm.dxf",
+      "dialect": "astm",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/02_Single_Garments_ASTM/pocket_astm.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '11', '13', '15', '7', '8']\nbounds_mm: [0.0, 0.0, 109.5, 119.25] (109.500 x 119.250 mm)\nworld_bounds_mm: [27.375, 26.625, 136.875, 145.875] (109.500 x 119.250 mm)"
+    },
+    {
+      "file": "02_Single_Garments_ASTM/ref_rect_100x200_astm.dxf",
+      "dialect": "astm",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/02_Single_Garments_ASTM/ref_rect_100x200_astm.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['REF_RECT_100X200']\nmodelspace_inserts: 1\nlayers_seen: ['1', '15', '4', '7']\nbounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)\nworld_bounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)"
+    },
+    {
+      "file": "02_Single_Garments_ASTM/shorts_front_astm.dxf",
+      "dialect": "astm",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/02_Single_Garments_ASTM/shorts_front_astm.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '11', '15', '4', '7']\nbounds_mm: [0.0, 0.0, 235.0, 264.0] (235.000 x 264.000 mm)\nworld_bounds_mm: [36.5, 35.5, 271.5, 299.5] (235.000 x 264.000 mm)"
+    },
+    {
+      "file": "02_Single_Garments_ASTM/sleeve_astm.dxf",
+      "dialect": "astm",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/02_Single_Garments_ASTM/sleeve_astm.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['PIECE_1']\nmodelspace_inserts: 1\nlayers_seen: ['1', '15', '4', '7']\nbounds_mm: [0.0, 0.0, 250.0, 364.0] (250.000 x 364.000 mm)\nworld_bounds_mm: [36.5, 35.5, 286.5, 399.5] (250.000 x 364.000 mm)"
+    },
+    {
+      "file": "03_Generic_DXF/ref_rect_100x200_generic.dxf",
+      "dialect": "generic",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/03_Generic_DXF/ref_rect_100x200_generic.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['REF_RECT_100X200']\nmodelspace_inserts: 1\nlayers_seen: ['ANNOTATION', 'CUT_BOUNDARY', 'GRAINLINE', 'NOTCH']\nbounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)\nworld_bounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)"
+    },
+    {
+      "file": "04_Multi_Piece_and_Fold/separate_aama/01_REF_RECT_100X200_AAMA.dxf",
+      "dialect": "aama",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/04_Multi_Piece_and_Fold/separate_aama/01_REF_RECT_100X200_AAMA.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['REF_RECT_100X200']\nmodelspace_inserts: 1\nlayers_seen: ['1', '19', '4', '7']\nbounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)\nworld_bounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)"
+    },
+    {
+      "file": "04_Multi_Piece_and_Fold/separate_astm/01_REF_RECT_100X200_ASTM.dxf",
+      "dialect": "astm",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/04_Multi_Piece_and_Fold/separate_astm/01_REF_RECT_100X200_ASTM.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['REF_RECT_100X200']\nmodelspace_inserts: 1\nlayers_seen: ['1', '15', '4', '7']\nbounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)\nworld_bounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)"
+    },
+    {
+      "file": "04_Multi_Piece_and_Fold/separate_generic/01_REF_RECT_100X200_GENERIC.dxf",
+      "dialect": "generic",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/04_Multi_Piece_and_Fold/separate_generic/01_REF_RECT_100X200_GENERIC.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['REF_RECT_100X200']\nmodelspace_inserts: 1\nlayers_seen: ['ANNOTATION', 'CUT_BOUNDARY', 'GRAINLINE', 'NOTCH']\nbounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)\nworld_bounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)"
+    },
+    {
+      "file": "05_Graded_Size_Sets/REF_RECT_100x200_L.dxf",
+      "dialect": "generic",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/05_Graded_Size_Sets/REF_RECT_100x200_L.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['REF_RECT_100X200_L']\nmodelspace_inserts: 1\nlayers_seen: ['1', '19', '4', '7']\nbounds_mm: [0.0, 0.0, 112.5, 215.0] (112.500 x 215.000 mm)\nworld_bounds_mm: [0.0, 0.0, 112.5, 215.0] (112.500 x 215.000 mm)"
+    },
+    {
+      "file": "05_Graded_Size_Sets/REF_RECT_100x200_M.dxf",
+      "dialect": "generic",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/05_Graded_Size_Sets/REF_RECT_100x200_M.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['REF_RECT_100X200_M']\nmodelspace_inserts: 1\nlayers_seen: ['1', '19', '4', '7']\nbounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)\nworld_bounds_mm: [0.0, 0.0, 100.0, 200.0] (100.000 x 200.000 mm)"
+    },
+    {
+      "file": "05_Graded_Size_Sets/REF_RECT_100x200_S.dxf",
+      "dialect": "generic",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/05_Graded_Size_Sets/REF_RECT_100x200_S.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['REF_RECT_100X200_S']\nmodelspace_inserts: 1\nlayers_seen: ['1', '19', '4', '7']\nbounds_mm: [0.0, 0.0, 87.5, 185.0] (87.500 x 185.000 mm)\nworld_bounds_mm: [0.0, 0.0, 87.5, 185.0] (87.500 x 185.000 mm)"
+    },
+    {
+      "file": "05_Graded_Size_Sets/REF_RECT_100x200_XL.dxf",
+      "dialect": "generic",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/05_Graded_Size_Sets/REF_RECT_100x200_XL.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['REF_RECT_100X200_XL']\nmodelspace_inserts: 1\nlayers_seen: ['1', '19', '4', '7']\nbounds_mm: [0.0, 0.0, 125.0, 230.0] (125.000 x 230.000 mm)\nworld_bounds_mm: [0.0, 0.0, 125.0, 230.0] (125.000 x 230.000 mm)"
+    },
+    {
+      "file": "05_Graded_Size_Sets/REF_RECT_100x200_XS.dxf",
+      "dialect": "generic",
+      "exit_code": 0,
+      "zero_audit_errors": true,
+      "summary": "file: qa/optitex_acceptance_pack/05_Graded_Size_Sets/REF_RECT_100x200_XS.dxf\nezdxf_version: 1.4.5\ndialect: generic | dxfversion: AC1009\naudit_errors: 0 | audit_fixes: 0 | strict: False\npiece_blocks: 1 -> ['REF_RECT_100X200_XS']\nmodelspace_inserts: 1\nlayers_seen: ['1', '19', '4', '7']\nbounds_mm: [0.0, 0.0, 75.0, 170.0] (75.000 x 170.000 mm)\nworld_bounds_mm: [0.0, 0.0, 75.0, 170.0] (75.000 x 170.000 mm)"
+    }
+  ]
+}

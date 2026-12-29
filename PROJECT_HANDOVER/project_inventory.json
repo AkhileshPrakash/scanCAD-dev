@@ -1,0 +1,1805 @@
+{
+  "project": "scanCAD by Nexvora",
+  "version": "0.1.0-alpha.0",
+  "license": "Apache-2.0",
+  "generated_utc": "2026-12-29T07:16:12Z",
+  "workspace_members": [
+    "crates/pattern-core",
+    "crates/project-store",
+    "crates/capture",
+    "crates/capture-linux",
+    "crates/capture-windows",
+    "crates/calibration",
+    "crates/vision",
+    "crates/geometry",
+    "crates/apparel-dxf",
+    "crates/pipeline",
+    "apps/cli",
+    "apps/desktop"
+  ],
+  "workspace_member_count": 12,
+  "gui_screen_count": 11,
+  "gui_screens": [
+    "HomeLibrary",
+    "CameraImport",
+    "CalibrationWizard",
+    "DigitizeSegment",
+    "CadWorkspace",
+    "GradingWorkspace",
+    "MeasurementsCompare",
+    "ExportQcGate",
+    "RecoveryDiagnostics",
+    "SettingsShortcuts",
+    "About"
+  ],
+  "total_source_files": 340,
+  "total_lines": 150863,
+  "rust_files": 89,
+  "rust_lines": 29643,
+  "verified_tests": {
+    "workspace_passed": 125,
+    "workspace_failed": 0,
+    "workspace_ignored": 0,
+    "gui_eframe_passed": 15,
+    "gui_eframe_failed": 0,
+    "gui_eframe_ignored": 0,
+    "unique_total_passed": 130,
+    "note": "Verified prior to final container restart; hardened source verified intact on disk.",
+    "gui_clippy_status": "BLOCKED BY ENVIRONMENT (wayland-backend/wayland-protocols hang in sandbox)"
+  },
+  "ezdxf_validation": {
+    "version": "1.4.5",
+    "files_checked": 25,
+    "zero_audit_errors": 25
+  },
+  "corpus_summary": "14/14 PASSED",
+  "benchmarks_sandbox": {
+    "2mp": {
+      "mode": "2mp",
+      "width": 1600,
+      "height": 1250,
+      "frames": 1,
+      "avg_ms": 162.53,
+      "peak_rss_mib": 26.87,
+      "final_rss_mib": 21.1,
+      "pieces": 1
+    },
+    "8mp": {
+      "mode": "8mp",
+      "width": 3264,
+      "height": 2448,
+      "frames": 1,
+      "avg_ms": 584.45,
+      "peak_rss_mib": 82.86,
+      "final_rss_mib": 61.4,
+      "pieces": 1
+    },
+    "12mp": {
+      "mode": "12mp",
+      "width": 4000,
+      "height": 3000,
+      "frames": 1,
+      "avg_ms": 908.34,
+      "peak_rss_mib": 116.37,
+      "final_rss_mib": 82.2,
+      "pieces": 1
+    },
+    "batch": {
+      "mode": "batch",
+      "width": 3264,
+      "height": 2448,
+      "frames": 4,
+      "avg_ms": 456.81,
+      "peak_rss_mib": 101.36,
+      "final_rss_mib": 79.75,
+      "pieces": 4
+    }
+  },
+  "optitex_pds25_native": "NOT VERIFIED",
+  "hardware_camera_status": "HARDWARE TEST REQUIRED",
+  "samsung_m20_mtp_status": "HARDWARE TEST REQUIRED (folder import only, NOT live streaming)",
+  "windows_native_runtime": "NOT VERIFIED",
+  "ubuntu_native_gui_runtime": "HARDWARE TEST REQUIRED",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 431,
+      "lines": 29
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 2652,
+      "lines": 15
+    },
+    {
+      "path": "AUTHORS",
+      "bytes": 348,
+      "lines": 10
+    },
+    {
+      "path": "BRANDING.md",
+      "bytes": 3240,
+      "lines": 16
+    },
+    {
+      "path": "BUGS.md",
+      "bytes": 16287,
+      "lines": 41
+    },
+    {
+      "path": "BUILD_STATUS.md",
+      "bytes": 2182,
+      "lines": 18
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 5241,
+      "lines": 49
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 75861,
+      "lines": 3048
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 863,
+      "lines": 28
+    },
+    {
+      "path": "DEADLINE_STATUS.md",
+      "bytes": 2704,
+      "lines": 22
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 8506,
+      "lines": 80
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 6605,
+      "lines": 38
+    },
+    {
+      "path": "INSTALL.md",
+      "bytes": 3793,
+      "lines": 97
+    },
+    {
+      "path": "INTEGRATION_REPORT.md",
+      "bytes": 2198,
+      "lines": 21
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11357,
+      "lines": 201
+    },
+    {
+      "path": "LOCAL_BUILD_AUDIT_REPORT.md",
+      "bytes": 6908,
+      "lines": 112
+    },
+    {
+      "path": "MASTER_PLAN.md",
+      "bytes": 23682,
+      "lines": 238
+    },
+    {
+      "path": "MODULE_STATUS.md",
+      "bytes": 4483,
+      "lines": 20
+    },
+    {
+      "path": "NEXT_ACTION.md",
+      "bytes": 2407,
+      "lines": 15
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 981,
+      "lines": 21
+    },
+    {
+      "path": "QUESTIONS.md",
+      "bytes": 1522,
+      "lines": 14
+    },
+    {
+      "path": "README.md",
+      "bytes": 2215,
+      "lines": 24
+    },
+    {
+      "path": "RELEASE_GATE.md",
+      "bytes": 873,
+      "lines": 17
+    },
+    {
+      "path": "REQUIREMENTS_TRACE.csv",
+      "bytes": 7443,
+      "lines": 21
+    },
+    {
+      "path": "START_AI_STUDIO.md",
+      "bytes": 3228,
+      "lines": 11
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 4362,
+      "lines": 48
+    },
+    {
+      "path": "TASKS.md",
+      "bytes": 8824,
+      "lines": 80
+    },
+    {
+      "path": "TEAM_ROLES.md",
+      "bytes": 3015,
+      "lines": 18
+    },
+    {
+      "path": "TEST_RESULTS.json",
+      "bytes": 2058,
+      "lines": 47
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 28491,
+      "lines": 341
+    },
+    {
+      "path": "TRADEMARKS.md",
+      "bytes": 1354,
+      "lines": 14
+    },
+    {
+      "path": "UPSTREAM_LOCK.json",
+      "bytes": 4741,
+      "lines": 31
+    },
+    {
+      "path": "WORK_LOG.md",
+      "bytes": 3741,
+      "lines": 17
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "bytes": 340,
+      "lines": 7
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 14646,
+      "lines": 322
+    },
+    {
+      "path": "PROJECT_HANDOVER/01_EXECUTIVE_SUMMARY.md",
+      "bytes": 6910,
+      "lines": 44
+    },
+    {
+      "path": "PROJECT_HANDOVER/02_DEVELOPMENT_HISTORY.md",
+      "bytes": 15891,
+      "lines": 139
+    },
+    {
+      "path": "PROJECT_HANDOVER/03_COMPLETE_FILE_INVENTORY.md",
+      "bytes": 54766,
+      "lines": 265
+    },
+    {
+      "path": "PROJECT_HANDOVER/04_DIRECTORY_TREE.txt",
+      "bytes": 9702,
+      "lines": 315
+    },
+    {
+      "path": "PROJECT_HANDOVER/05_FEATURE_INVENTORY.md",
+      "bytes": 15024,
+      "lines": 121
+    },
+    {
+      "path": "PROJECT_HANDOVER/06_GUI_AND_CLI_INVENTORY.md",
+      "bytes": 10591,
+      "lines": 76
+    },
+    {
+      "path": "PROJECT_HANDOVER/07_TESTING_HISTORY.md",
+      "bytes": 7451,
+      "lines": 98
+    },
+    {
+      "path": "PROJECT_HANDOVER/08_BUG_FIX_HISTORY.md",
+      "bytes": 9964,
+      "lines": 55
+    },
+    {
+      "path": "PROJECT_HANDOVER/09_DEPENDENCY_INVENTORY.md",
+      "bytes": 6835,
+      "lines": 70
+    },
+    {
+      "path": "PROJECT_HANDOVER/10_RELEASE_ARTIFACT_INVENTORY.md",
+      "bytes": 5063,
+      "lines": 53
+    },
+    {
+      "path": "PROJECT_HANDOVER/11_DOCUMENTATION_INVENTORY.md",
+      "bytes": 7468,
+      "lines": 77
+    },
+    {
+      "path": "PROJECT_HANDOVER/12_GIT_PROVENANCE.md",
+      "bytes": 1823,
+      "lines": 27
+    },
+    {
+      "path": "PROJECT_HANDOVER/13_COMPLETION_ASSESSMENT.md",
+      "bytes": 4411,
+      "lines": 20
+    },
+    {
+      "path": "PROJECT_HANDOVER/14_REMAINING_WORK.md",
+      "bytes": 6629,
+      "lines": 27
+    },
+    {
+      "path": "PROJECT_HANDOVER/15_BUILD_AND_INSTALL_GUIDE.md",
+      "bytes": 4884,
+      "lines": 93
+    },
+    {
+      "path": "PROJECT_HANDOVER/16_ARCHITECTURE_OVERVIEW.md",
+      "bytes": 7911,
+      "lines": 73
+    },
+    {
+      "path": "PROJECT_HANDOVER/17_FINAL_HANDOVER_REPORT.md",
+      "bytes": 4482,
+      "lines": 70
+    },
+    {
+      "path": "PROJECT_HANDOVER/project_inventory.json",
+      "bytes": 114661,
+      "lines": 2771
+    },
+    {
+      "path": "apps/cli/Cargo.toml",
+      "bytes": 928,
+      "lines": 27
+    },
+    {
+      "path": "apps/cli/src/main.rs",
+      "bytes": 66769,
+      "lines": 1679
+    },
+    {
+      "path": "apps/cli/tests/cli_workflows.rs",
+      "bytes": 4491,
+      "lines": 140
+    },
+    {
+      "path": "apps/desktop/Cargo.toml",
+      "bytes": 1181,
+      "lines": 33
+    },
+    {
+      "path": "apps/desktop/src/calibration.rs",
+      "bytes": 3155,
+      "lines": 86
+    },
+    {
+      "path": "apps/desktop/src/camera.rs",
+      "bytes": 2479,
+      "lines": 63
+    },
+    {
+      "path": "apps/desktop/src/camera_live.rs",
+      "bytes": 42808,
+      "lines": 1177
+    },
+    {
+      "path": "apps/desktop/src/canvas.rs",
+      "bytes": 3092,
+      "lines": 92
+    },
+    {
+      "path": "apps/desktop/src/export.rs",
+      "bytes": 1809,
+      "lines": 59
+    },
+    {
+      "path": "apps/desktop/src/grading.rs",
+      "bytes": 21345,
+      "lines": 610
+    },
+    {
+      "path": "apps/desktop/src/lib.rs",
+      "bytes": 527,
+      "lines": 16
+    },
+    {
+      "path": "apps/desktop/src/main.rs",
+      "bytes": 926,
+      "lines": 27
+    },
+    {
+      "path": "apps/desktop/src/properties.rs",
+      "bytes": 2167,
+      "lines": 60
+    },
+    {
+      "path": "apps/desktop/src/ui_eframe.rs",
+      "bytes": 202666,
+      "lines": 4128
+    },
+    {
+      "path": "apps/desktop/src/workspace.rs",
+      "bytes": 4916,
+      "lines": 158
+    },
+    {
+      "path": "assets/branding/README.md",
+      "bytes": 519,
+      "lines": 10
+    },
+    {
+      "path": "crates/apparel-dxf/Cargo.toml",
+      "bytes": 399,
+      "lines": 12
+    },
+    {
+      "path": "crates/apparel-dxf/src/aama.rs",
+      "bytes": 641,
+      "lines": 14
+    },
+    {
+      "path": "crates/apparel-dxf/src/astm.rs",
+      "bytes": 659,
+      "lines": 14
+    },
+    {
+      "path": "crates/apparel-dxf/src/audit.rs",
+      "bytes": 34476,
+      "lines": 896
+    },
+    {
+      "path": "crates/apparel-dxf/src/csv_export.rs",
+      "bytes": 1935,
+      "lines": 51
+    },
+    {
+      "path": "crates/apparel-dxf/src/lib.rs",
+      "bytes": 1003,
+      "lines": 30
+    },
+    {
+      "path": "crates/apparel-dxf/src/pdf.rs",
+      "bytes": 20839,
+      "lines": 530
+    },
+    {
+      "path": "crates/apparel-dxf/src/png_preview.rs",
+      "bytes": 12034,
+      "lines": 338
+    },
+    {
+      "path": "crates/apparel-dxf/src/qc_report.rs",
+      "bytes": 13828,
+      "lines": 363
+    },
+    {
+      "path": "crates/apparel-dxf/src/svg.rs",
+      "bytes": 11148,
+      "lines": 265
+    },
+    {
+      "path": "crates/apparel-dxf/src/tessellate.rs",
+      "bytes": 3414,
+      "lines": 108
+    },
+    {
+      "path": "crates/apparel-dxf/src/validation.rs",
+      "bytes": 5077,
+      "lines": 125
+    },
+    {
+      "path": "crates/apparel-dxf/src/writer.rs",
+      "bytes": 17082,
+      "lines": 529
+    },
+    {
+      "path": "crates/apparel-dxf/tests/integration_roundtrip.rs",
+      "bytes": 5933,
+      "lines": 149
+    },
+    {
+      "path": "crates/calibration/Cargo.toml",
+      "bytes": 492,
+      "lines": 15
+    },
+    {
+      "path": "crates/calibration/src/aruco.rs",
+      "bytes": 40556,
+      "lines": 1081
+    },
+    {
+      "path": "crates/calibration/src/charuco.rs",
+      "bytes": 26912,
+      "lines": 793
+    },
+    {
+      "path": "crates/calibration/src/checkerboard.rs",
+      "bytes": 14351,
+      "lines": 439
+    },
+    {
+      "path": "crates/calibration/src/homography.rs",
+      "bytes": 8889,
+      "lines": 270
+    },
+    {
+      "path": "crates/calibration/src/intrinsics.rs",
+      "bytes": 7007,
+      "lines": 223
+    },
+    {
+      "path": "crates/calibration/src/lib.rs",
+      "bytes": 1441,
+      "lines": 34
+    },
+    {
+      "path": "crates/calibration/src/opencv_adapter.rs",
+      "bytes": 1036,
+      "lines": 24
+    },
+    {
+      "path": "crates/calibration/src/profile.rs",
+      "bytes": 884,
+      "lines": 25
+    },
+    {
+      "path": "crates/calibration/src/quality.rs",
+      "bytes": 678,
+      "lines": 14
+    },
+    {
+      "path": "crates/calibration/src/targets.rs",
+      "bytes": 3117,
+      "lines": 93
+    },
+    {
+      "path": "crates/capture/Cargo.toml",
+      "bytes": 629,
+      "lines": 20
+    },
+    {
+      "path": "crates/capture/src/backend_linux.rs",
+      "bytes": 4091,
+      "lines": 120
+    },
+    {
+      "path": "crates/capture/src/backend_windows.rs",
+      "bytes": 4198,
+      "lines": 121
+    },
+    {
+      "path": "crates/capture/src/decode.rs",
+      "bytes": 25708,
+      "lines": 684
+    },
+    {
+      "path": "crates/capture/src/device.rs",
+      "bytes": 18339,
+      "lines": 559
+    },
+    {
+      "path": "crates/capture/src/exif.rs",
+      "bytes": 7855,
+      "lines": 221
+    },
+    {
+      "path": "crates/capture/src/file.rs",
+      "bytes": 3482,
+      "lines": 102
+    },
+    {
+      "path": "crates/capture/src/lib.rs",
+      "bytes": 1430,
+      "lines": 40
+    },
+    {
+      "path": "crates/capture/src/mtp.rs",
+      "bytes": 12424,
+      "lines": 367
+    },
+    {
+      "path": "crates/capture/src/session.rs",
+      "bytes": 9433,
+      "lines": 304
+    },
+    {
+      "path": "crates/capture/src/sha256.rs",
+      "bytes": 4384,
+      "lines": 177
+    },
+    {
+      "path": "crates/capture-linux/Cargo.toml",
+      "bytes": 350,
+      "lines": 14
+    },
+    {
+      "path": "crates/capture-linux/build.rs",
+      "bytes": 383,
+      "lines": 11
+    },
+    {
+      "path": "crates/capture-linux/csrc/linux_v4l2.c",
+      "bytes": 7610,
+      "lines": 257
+    },
+    {
+      "path": "crates/capture-linux/src/lib.rs",
+      "bytes": 11777,
+      "lines": 358
+    },
+    {
+      "path": "crates/capture-windows/Cargo.toml",
+      "bytes": 379,
+      "lines": 14
+    },
+    {
+      "path": "crates/capture-windows/build.rs",
+      "bytes": 1109,
+      "lines": 37
+    },
+    {
+      "path": "crates/capture-windows/csrc/win_mf_camera.c",
+      "bytes": 13552,
+      "lines": 447
+    },
+    {
+      "path": "crates/capture-windows/csrc/win_wpd_mtp.c",
+      "bytes": 5902,
+      "lines": 200
+    },
+    {
+      "path": "crates/capture-windows/src/lib.rs",
+      "bytes": 14950,
+      "lines": 438
+    },
+    {
+      "path": "crates/geometry/Cargo.toml",
+      "bytes": 475,
+      "lines": 15
+    },
+    {
+      "path": "crates/geometry/src/fit.rs",
+      "bytes": 16594,
+      "lines": 579
+    },
+    {
+      "path": "crates/geometry/src/lib.rs",
+      "bytes": 1097,
+      "lines": 28
+    },
+    {
+      "path": "crates/geometry/src/measurement.rs",
+      "bytes": 6389,
+      "lines": 205
+    },
+    {
+      "path": "crates/geometry/src/offset.rs",
+      "bytes": 7883,
+      "lines": 217
+    },
+    {
+      "path": "crates/geometry/src/qc.rs",
+      "bytes": 17031,
+      "lines": 485
+    },
+    {
+      "path": "crates/geometry/src/smooth.rs",
+      "bytes": 3249,
+      "lines": 109
+    },
+    {
+      "path": "crates/geometry/src/topology.rs",
+      "bytes": 1498,
+      "lines": 54
+    },
+    {
+      "path": "crates/geometry/src/transform.rs",
+      "bytes": 19457,
+      "lines": 565
+    },
+    {
+      "path": "crates/pattern-core/Cargo.toml",
+      "bytes": 402,
+      "lines": 11
+    },
+    {
+      "path": "crates/pattern-core/src/brand.rs",
+      "bytes": 915,
+      "lines": 26
+    },
+    {
+      "path": "crates/pattern-core/src/commands.rs",
+      "bytes": 9308,
+      "lines": 291
+    },
+    {
+      "path": "crates/pattern-core/src/lib.rs",
+      "bytes": 1126,
+      "lines": 29
+    },
+    {
+      "path": "crates/pattern-core/src/model.rs",
+      "bytes": 9853,
+      "lines": 392
+    },
+    {
+      "path": "crates/pattern-core/src/preferences.rs",
+      "bytes": 13406,
+      "lines": 396
+    },
+    {
+      "path": "crates/pattern-core/src/units.rs",
+      "bytes": 3212,
+      "lines": 132
+    },
+    {
+      "path": "crates/pattern-core/src/validation.rs",
+      "bytes": 14015,
+      "lines": 395
+    },
+    {
+      "path": "crates/pipeline/Cargo.toml",
+      "bytes": 672,
+      "lines": 20
+    },
+    {
+      "path": "crates/pipeline/examples/corpus_and_bench.rs",
+      "bytes": 35942,
+      "lines": 1133
+    },
+    {
+      "path": "crates/pipeline/src/batch.rs",
+      "bytes": 2612,
+      "lines": 101
+    },
+    {
+      "path": "crates/pipeline/src/digitize.rs",
+      "bytes": 24066,
+      "lines": 668
+    },
+    {
+      "path": "crates/pipeline/src/jobs.rs",
+      "bytes": 488,
+      "lines": 24
+    },
+    {
+      "path": "crates/pipeline/src/lib.rs",
+      "bytes": 703,
+      "lines": 22
+    },
+    {
+      "path": "crates/pipeline/src/report.rs",
+      "bytes": 598,
+      "lines": 17
+    },
+    {
+      "path": "crates/pipeline/src/session.rs",
+      "bytes": 1992,
+      "lines": 56
+    },
+    {
+      "path": "crates/pipeline/src/workflow.rs",
+      "bytes": 2625,
+      "lines": 64
+    },
+    {
+      "path": "crates/pipeline/tests/photo_digitize_e2e.rs",
+      "bytes": 21389,
+      "lines": 592
+    },
+    {
+      "path": "crates/project-store/Cargo.toml",
+      "bytes": 343,
+      "lines": 11
+    },
+    {
+      "path": "crates/project-store/src/archive.rs",
+      "bytes": 16835,
+      "lines": 424
+    },
+    {
+      "path": "crates/project-store/src/atomic.rs",
+      "bytes": 2428,
+      "lines": 77
+    },
+    {
+      "path": "crates/project-store/src/folder.rs",
+      "bytes": 12349,
+      "lines": 341
+    },
+    {
+      "path": "crates/project-store/src/json_codec.rs",
+      "bytes": 53278,
+      "lines": 1404
+    },
+    {
+      "path": "crates/project-store/src/lib.rs",
+      "bytes": 960,
+      "lines": 29
+    },
+    {
+      "path": "crates/project-store/src/library.rs",
+      "bytes": 4378,
+      "lines": 133
+    },
+    {
+      "path": "crates/project-store/src/recovery.rs",
+      "bytes": 4007,
+      "lines": 122
+    },
+    {
+      "path": "crates/project-store/src/schema.rs",
+      "bytes": 3652,
+      "lines": 101
+    },
+    {
+      "path": "crates/vision/Cargo.toml",
+      "bytes": 508,
+      "lines": 16
+    },
+    {
+      "path": "crates/vision/src/contours.rs",
+      "bytes": 21326,
+      "lines": 710
+    },
+    {
+      "path": "crates/vision/src/feature_proposals.rs",
+      "bytes": 13917,
+      "lines": 441
+    },
+    {
+      "path": "crates/vision/src/illumination.rs",
+      "bytes": 10342,
+      "lines": 282
+    },
+    {
+      "path": "crates/vision/src/lib.rs",
+      "bytes": 1350,
+      "lines": 31
+    },
+    {
+      "path": "crates/vision/src/opencv_adapter.rs",
+      "bytes": 980,
+      "lines": 23
+    },
+    {
+      "path": "crates/vision/src/quality_checks.rs",
+      "bytes": 10538,
+      "lines": 346
+    },
+    {
+      "path": "crates/vision/src/segment.rs",
+      "bytes": 11651,
+      "lines": 357
+    },
+    {
+      "path": "docs/01_PRODUCT_REQUIREMENTS.md",
+      "bytes": 5180,
+      "lines": 35
+    },
+    {
+      "path": "docs/02_ARCHITECTURE_CONTRACTS.md",
+      "bytes": 7322,
+      "lines": 54
+    },
+    {
+      "path": "docs/03_CAPTURE_DRIVERS_PHONE.md",
+      "bytes": 7210,
+      "lines": 32
+    },
+    {
+      "path": "docs/04_METROLOGY_VISION.md",
+      "bytes": 6936,
+      "lines": 23
+    },
+    {
+      "path": "docs/05_APPAREL_DXF.md",
+      "bytes": 4149,
+      "lines": 16
+    },
+    {
+      "path": "docs/06_UI_OPERATOR_WORKFLOW.md",
+      "bytes": 3571,
+      "lines": 16
+    },
+    {
+      "path": "docs/07_REPOSITORIES_REFERENCES.md",
+      "bytes": 4755,
+      "lines": 41
+    },
+    {
+      "path": "docs/08_EXECUTION_PHASES.md",
+      "bytes": 5741,
+      "lines": 31
+    },
+    {
+      "path": "docs/09_TEST_ACCEPTANCE.md",
+      "bytes": 7323,
+      "lines": 38
+    },
+    {
+      "path": "docs/10_BUILD_RELEASE.md",
+      "bytes": 5778,
+      "lines": 36
+    },
+    {
+      "path": "docs/11_HANDOFF_TEMPLATES.md",
+      "bytes": 4520,
+      "lines": 62
+    },
+    {
+      "path": "docs/12_PREVIOUS_CORE_BLUEPRINT.md",
+      "bytes": 24954,
+      "lines": 166
+    },
+    {
+      "path": "packaging/linux/README.md",
+      "bytes": 1372,
+      "lines": 19
+    },
+    {
+      "path": "packaging/linux/build_deb.sh",
+      "bytes": 2531,
+      "lines": 70
+    },
+    {
+      "path": "packaging/linux/build_portable_tarball.sh",
+      "bytes": 1493,
+      "lines": 39
+    },
+    {
+      "path": "packaging/linux/assets/scancad.png",
+      "bytes": 483,
+      "lines": 3
+    },
+    {
+      "path": "packaging/native_build_kit/ANTIGRAVITY_COMPLETE_BUILD_PROMPT.md",
+      "bytes": 1365,
+      "lines": 13
+    },
+    {
+      "path": "packaging/native_build_kit/CODEX_COMPLETE_BUILD_PROMPT.md",
+      "bytes": 1439,
+      "lines": 17
+    },
+    {
+      "path": "packaging/native_build_kit/WINDOWS_NATIVE_BUILD.md",
+      "bytes": 906,
+      "lines": 22
+    },
+    {
+      "path": "packaging/native_build_kit/build_ubuntu.sh",
+      "bytes": 298,
+      "lines": 7
+    },
+    {
+      "path": "packaging/native_build_kit/cross_compile_windows.sh",
+      "bytes": 770,
+      "lines": 11
+    },
+    {
+      "path": "packaging/native_build_kit/install_ubuntu_toolchain.sh",
+      "bytes": 618,
+      "lines": 11
+    },
+    {
+      "path": "packaging/native_build_kit/package_ubuntu.sh",
+      "bytes": 242,
+      "lines": 8
+    },
+    {
+      "path": "packaging/native_build_kit/run_all_tests.sh",
+      "bytes": 475,
+      "lines": 10
+    },
+    {
+      "path": "packaging/native_build_kit/scancad_setup.nsi",
+      "bytes": 2838,
+      "lines": 82
+    },
+    {
+      "path": "packaging/native_build_kit/verify_release.sh",
+      "bytes": 120,
+      "lines": 5
+    },
+    {
+      "path": "packaging/windows/README.md",
+      "bytes": 1375,
+      "lines": 19
+    },
+    {
+      "path": "packaging/windows/package_portable.ps1",
+      "bytes": 2156,
+      "lines": 54
+    },
+    {
+      "path": "packaging/windows/scancad_setup.nsi.template",
+      "bytes": 2838,
+      "lines": 82
+    },
+    {
+      "path": "packaging/windows/assets/scancad.ico",
+      "bytes": 622,
+      "lines": 7
+    },
+    {
+      "path": "qa/HANDOFF_ANTIGRAVITY_CODEX.md",
+      "bytes": 4986,
+      "lines": 75
+    },
+    {
+      "path": "qa/acceptance_kit/README.md",
+      "bytes": 5431,
+      "lines": 61
+    },
+    {
+      "path": "qa/acceptance_kit/SHA256SUMS.txt",
+      "bytes": 464,
+      "lines": 5
+    },
+    {
+      "path": "qa/acceptance_kit/generate_reference_kit.py",
+      "bytes": 38790,
+      "lines": 764
+    },
+    {
+      "path": "qa/acceptance_kit/ref_pattern_1to1_a4.svg",
+      "bytes": 10675,
+      "lines": 111
+    },
+    {
+      "path": "qa/acceptance_kit/ref_pattern_aama_draft.dxf",
+      "bytes": 4112,
+      "lines": 892
+    },
+    {
+      "path": "qa/acceptance_kit/ref_pattern_astm_draft.dxf",
+      "bytes": 4112,
+      "lines": 892
+    },
+    {
+      "path": "qa/acceptance_kit/ref_pattern_truth.json",
+      "bytes": 11133,
+      "lines": 579
+    },
+    {
+      "path": "qa/acceptance_kit/ref_rect_100x200_a4_portrait.svg",
+      "bytes": 9229,
+      "lines": 100
+    },
+    {
+      "path": "qa/calibration_targets/charuco_DICT_4X4_50_board.svg",
+      "bytes": 27554,
+      "lines": 362
+    },
+    {
+      "path": "qa/calibration_targets/fiducial_board_4corner.svg",
+      "bytes": 1533,
+      "lines": 19
+    },
+    {
+      "path": "qa/dxf/verify_dxf.py",
+      "bytes": 11620,
+      "lines": 280
+    },
+    {
+      "path": "qa/garment_corpus/generated/asymmetric_cutout.pgm",
+      "bytes": 102663,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/asymmetric_cutout_aama.dxf",
+      "bytes": 20154,
+      "lines": 4334
+    },
+    {
+      "path": "qa/garment_corpus/generated/asymmetric_cutout_astm.dxf",
+      "bytes": 20154,
+      "lines": 4334
+    },
+    {
+      "path": "qa/garment_corpus/generated/bodice_back.pgm",
+      "bytes": 101779,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/bodice_back_aama.dxf",
+      "bytes": 9128,
+      "lines": 1950
+    },
+    {
+      "path": "qa/garment_corpus/generated/bodice_back_astm.dxf",
+      "bytes": 9128,
+      "lines": 1950
+    },
+    {
+      "path": "qa/garment_corpus/generated/bodice_front.pgm",
+      "bytes": 103839,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/bodice_front_aama.dxf",
+      "bytes": 11006,
+      "lines": 2352
+    },
+    {
+      "path": "qa/garment_corpus/generated/bodice_front_astm.dxf",
+      "bytes": 11006,
+      "lines": 2352
+    },
+    {
+      "path": "qa/garment_corpus/generated/collar.pgm",
+      "bytes": 59415,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/collar_aama.dxf",
+      "bytes": 10532,
+      "lines": 2306
+    },
+    {
+      "path": "qa/garment_corpus/generated/collar_astm.dxf",
+      "bytes": 10532,
+      "lines": 2306
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_barrel_dist.pgm",
+      "bytes": 103839,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_barrel_dist_aama.dxf",
+      "bytes": 11173,
+      "lines": 2392
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_barrel_dist_astm.dxf",
+      "bytes": 11173,
+      "lines": 2392
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_blur_3x3.pgm",
+      "bytes": 103839,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_blur_3x3_aama.dxf",
+      "bytes": 10399,
+      "lines": 2224
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_blur_3x3_astm.dxf",
+      "bytes": 10399,
+      "lines": 2224
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_dark_mat.pgm",
+      "bytes": 103839,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_dark_mat_aama.dxf",
+      "bytes": 11007,
+      "lines": 2352
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_dark_mat_astm.dxf",
+      "bytes": 11007,
+      "lines": 2352
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_exif6_jpeg.jpg",
+      "bytes": 4557,
+      "lines": 20
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_exif6_jpeg_aama.dxf",
+      "bytes": 11009,
+      "lines": 2352
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_exif6_jpeg_astm.dxf",
+      "bytes": 11009,
+      "lines": 2352
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_noise_tex.pgm",
+      "bytes": 103839,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_noise_tex_aama.dxf",
+      "bytes": 11008,
+      "lines": 2352
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_noise_tex_astm.dxf",
+      "bytes": 11008,
+      "lines": 2352
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_perspective.pgm",
+      "bytes": 103839,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_perspective_aama.dxf",
+      "bytes": 12009,
+      "lines": 2574
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_perspective_astm.dxf",
+      "bytes": 12009,
+      "lines": 2574
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_shadow_ramp.pgm",
+      "bytes": 103839,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_shadow_ramp_aama.dxf",
+      "bytes": 11010,
+      "lines": 2352
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_shadow_ramp_astm.dxf",
+      "bytes": 11010,
+      "lines": 2352
+    },
+    {
+      "path": "qa/garment_corpus/generated/corpus_results.json",
+      "bytes": 5257,
+      "lines": 32
+    },
+    {
+      "path": "qa/garment_corpus/generated/pocket.pgm",
+      "bytes": 50823,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/pocket_aama.dxf",
+      "bytes": 3106,
+      "lines": 670
+    },
+    {
+      "path": "qa/garment_corpus/generated/pocket_astm.dxf",
+      "bytes": 3106,
+      "lines": 670
+    },
+    {
+      "path": "qa/garment_corpus/generated/shorts_front.pgm",
+      "bytes": 103474,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/shorts_front_aama.dxf",
+      "bytes": 7350,
+      "lines": 1566
+    },
+    {
+      "path": "qa/garment_corpus/generated/shorts_front_astm.dxf",
+      "bytes": 7350,
+      "lines": 1566
+    },
+    {
+      "path": "qa/garment_corpus/generated/sleeve.pgm",
+      "bytes": 140729,
+      "lines": 3
+    },
+    {
+      "path": "qa/garment_corpus/generated/sleeve_aama.dxf",
+      "bytes": 15827,
+      "lines": 3408
+    },
+    {
+      "path": "qa/garment_corpus/generated/sleeve_astm.dxf",
+      "bytes": 15827,
+      "lines": 3408
+    },
+    {
+      "path": "qa/garment_corpus/generated/asymmetric_cutout_proj/project.json",
+      "bytes": 56319,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/asymmetric_cutout_proj/project.json.bak",
+      "bytes": 56319,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/bodice_back_proj/project.json",
+      "bytes": 23686,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/bodice_back_proj/project.json.bak",
+      "bytes": 23686,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/bodice_front_proj/project.json",
+      "bytes": 30094,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/bodice_front_proj/project.json.bak",
+      "bytes": 30094,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/collar_proj/project.json",
+      "bytes": 30096,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/collar_proj/project.json.bak",
+      "bytes": 30096,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_barrel_dist_proj/project.json",
+      "bytes": 30641,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_barrel_dist_proj/project.json.bak",
+      "bytes": 30641,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_blur_3x3_proj/project.json",
+      "bytes": 28457,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_blur_3x3_proj/project.json.bak",
+      "bytes": 28457,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_dark_mat_proj/project.json",
+      "bytes": 30097,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_dark_mat_proj/project.json.bak",
+      "bytes": 30097,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_exif6_jpeg_proj/project.json",
+      "bytes": 30088,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_exif6_jpeg_proj/project.json.bak",
+      "bytes": 30088,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_noise_tex_proj/project.json",
+      "bytes": 30100,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_noise_tex_proj/project.json.bak",
+      "bytes": 30100,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_perspective_proj/project.json",
+      "bytes": 33894,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_perspective_proj/project.json.bak",
+      "bytes": 33894,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_shadow_ramp_proj/project.json",
+      "bytes": 30106,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/cond_shadow_ramp_proj/project.json.bak",
+      "bytes": 30106,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/pocket_proj/project.json",
+      "bytes": 5823,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/pocket_proj/project.json.bak",
+      "bytes": 5823,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/shorts_front_proj/project.json",
+      "bytes": 18552,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/shorts_front_proj/project.json.bak",
+      "bytes": 18552,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/sleeve_proj/project.json",
+      "bytes": 45573,
+      "lines": 14
+    },
+    {
+      "path": "qa/garment_corpus/generated/sleeve_proj/project.json.bak",
+      "bytes": 45573,
+      "lines": 14
+    },
+    {
+      "path": "qa/local_testing_kit/BUG_REPORT_TEMPLATE.md",
+      "bytes": 272,
+      "lines": 8
+    },
+    {
+      "path": "qa/local_testing_kit/CAMERA_TEST_CHECKLIST.md",
+      "bytes": 537,
+      "lines": 7
+    },
+    {
+      "path": "qa/local_testing_kit/FINAL_ACCEPTANCE_CHECKLIST.md",
+      "bytes": 466,
+      "lines": 9
+    },
+    {
+      "path": "qa/local_testing_kit/NATIVE_GUI_CLIPPY_AND_RECOVERY.md",
+      "bytes": 611,
+      "lines": 8
+    },
+    {
+      "path": "qa/local_testing_kit/OPTITEX_PDS25_TEST_CHECKLIST.md",
+      "bytes": 682,
+      "lines": 7
+    },
+    {
+      "path": "qa/local_testing_kit/PERFORMANCE_TEST_CHECKLIST.md",
+      "bytes": 437,
+      "lines": 7
+    },
+    {
+      "path": "qa/local_testing_kit/PHYSICAL_CALIBRATION_CHECKLIST.md",
+      "bytes": 650,
+      "lines": 8
+    },
+    {
+      "path": "qa/local_testing_kit/README.md",
+      "bytes": 495,
+      "lines": 5
+    },
+    {
+      "path": "qa/local_testing_kit/SAMSUNG_M20_TEST_CHECKLIST.md",
+      "bytes": 555,
+      "lines": 7
+    },
+    {
+      "path": "qa/local_testing_kit/SIZE_GRADING_AND_RECOVERY_CHECKLIST.md",
+      "bytes": 517,
+      "lines": 7
+    },
+    {
+      "path": "qa/local_testing_kit/UBUNTU_INSTALLATION_CHECKLIST.md",
+      "bytes": 594,
+      "lines": 8
+    },
+    {
+      "path": "qa/local_testing_kit/WINDOWS_INSTALLATION_CHECKLIST.md",
+      "bytes": 722,
+      "lines": 7
+    },
+    {
+      "path": "qa/manual/CAPTURE_AND_SMOKE_CHECKLIST.md",
+      "bytes": 9811,
+      "lines": 111
+    },
+    {
+      "path": "qa/manual/OPTITEX_PDS25_WORKSHEET.md",
+      "bytes": 6535,
+      "lines": 73
+    },
+    {
+      "path": "qa/manual/PHYSICAL_METROLOGY_WORKSHEET.md",
+      "bytes": 3946,
+      "lines": 45
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/OPTITEX_PDS25_WORKSHEET.md",
+      "bytes": 6535,
+      "lines": 73
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/PHYSICAL_METROLOGY_WORKSHEET.md",
+      "bytes": 3946,
+      "lines": 45
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/README.md",
+      "bytes": 3032,
+      "lines": 42
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/01_Single_Garments_AAMA/asymmetric_cutout_aama.dxf",
+      "bytes": 20154,
+      "lines": 4334
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/01_Single_Garments_AAMA/bodice_back_aama.dxf",
+      "bytes": 9128,
+      "lines": 1950
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/01_Single_Garments_AAMA/bodice_front_aama.dxf",
+      "bytes": 11006,
+      "lines": 2352
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/01_Single_Garments_AAMA/collar_aama.dxf",
+      "bytes": 10532,
+      "lines": 2306
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/01_Single_Garments_AAMA/pocket_aama.dxf",
+      "bytes": 3106,
+      "lines": 670
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/01_Single_Garments_AAMA/ref_rect_100x200_aama.dxf",
+      "bytes": 1529,
+      "lines": 298
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/01_Single_Garments_AAMA/shorts_front_aama.dxf",
+      "bytes": 7350,
+      "lines": 1566
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/01_Single_Garments_AAMA/sleeve_aama.dxf",
+      "bytes": 15827,
+      "lines": 3408
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/02_Single_Garments_ASTM/asymmetric_cutout_astm.dxf",
+      "bytes": 20154,
+      "lines": 4334
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/02_Single_Garments_ASTM/bodice_back_astm.dxf",
+      "bytes": 9128,
+      "lines": 1950
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/02_Single_Garments_ASTM/bodice_front_astm.dxf",
+      "bytes": 11006,
+      "lines": 2352
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/02_Single_Garments_ASTM/collar_astm.dxf",
+      "bytes": 10532,
+      "lines": 2306
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/02_Single_Garments_ASTM/pocket_astm.dxf",
+      "bytes": 3106,
+      "lines": 670
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/02_Single_Garments_ASTM/ref_rect_100x200_astm.dxf",
+      "bytes": 1529,
+      "lines": 298
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/02_Single_Garments_ASTM/shorts_front_astm.dxf",
+      "bytes": 7350,
+      "lines": 1566
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/02_Single_Garments_ASTM/sleeve_astm.dxf",
+      "bytes": 15827,
+      "lines": 3408
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/03_Generic_DXF/ref_rect_100x200_generic.dxf",
+      "bytes": 1673,
+      "lines": 298
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/04_Multi_Piece_and_Fold/ref_1to1_sheet.svg",
+      "bytes": 1003,
+      "lines": 12
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/04_Multi_Piece_and_Fold/ref_1to1_tiled_a4.pdf",
+      "bytes": 1024,
+      "lines": 50
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/04_Multi_Piece_and_Fold/ref_measurements.csv",
+      "bytes": 370,
+      "lines": 2
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/04_Multi_Piece_and_Fold/separate_aama/01_REF_RECT_100X200_AAMA.dxf",
+      "bytes": 1529,
+      "lines": 298
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/04_Multi_Piece_and_Fold/separate_astm/01_REF_RECT_100X200_ASTM.dxf",
+      "bytes": 1529,
+      "lines": 298
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/04_Multi_Piece_and_Fold/separate_generic/01_REF_RECT_100X200_GENERIC.dxf",
+      "bytes": 1673,
+      "lines": 298
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/05_Graded_Size_Sets/REF_RECT_100x200_L.dxf",
+      "bytes": 1528,
+      "lines": 298
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/05_Graded_Size_Sets/REF_RECT_100x200_M.dxf",
+      "bytes": 1528,
+      "lines": 298
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/05_Graded_Size_Sets/REF_RECT_100x200_S.dxf",
+      "bytes": 1524,
+      "lines": 298
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/05_Graded_Size_Sets/REF_RECT_100x200_XL.dxf",
+      "bytes": 1533,
+      "lines": 298
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/05_Graded_Size_Sets/REF_RECT_100x200_XS.dxf",
+      "bytes": 1529,
+      "lines": 298
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/06_Validation_Reports/corpus_results.json",
+      "bytes": 5257,
+      "lines": 32
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/06_Validation_Reports/dxf_audit_summary.md",
+      "bytes": 7939,
+      "lines": 87
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/06_Validation_Reports/export_qc_report.json",
+      "bytes": 902,
+      "lines": 24
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/06_Validation_Reports/export_qc_report.md",
+      "bytes": 798,
+      "lines": 23
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/06_Validation_Reports/ezdxf_full_validation.json",
+      "bytes": 14976,
+      "lines": 181
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/06_Validation_Reports/ref_pattern_truth.json",
+      "bytes": 11133,
+      "lines": 579
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/06_Validation_Reports/verify_dxf_aama.txt",
+      "bytes": 412,
+      "lines": 9
+    },
+    {
+      "path": "qa/optitex_acceptance_pack/06_Validation_Reports/verify_dxf_astm.txt",
+      "bytes": 412,
+      "lines": 9
+    },
+    {
+      "path": "reports/BUG_TRACKER.csv",
+      "bytes": 10990,
+      "lines": 34
+    },
+    {
+      "path": "reports/DASHBOARD.json",
+      "bytes": 5388,
+      "lines": 85
+    },
+    {
+      "path": "reports/DEVELOPMENT_TRACKER.csv",
+      "bytes": 8712,
+      "lines": 28
+    },
+    {
+      "path": "reports/MODULE_TRACKER.csv",
+      "bytes": 3868,
+      "lines": 13
+    },
+    {
+      "path": "reports/OWNER_TASKS.csv",
+      "bytes": 2565,
+      "lines": 11
+    },
+    {
+      "path": "reports/TEST_RESULTS.csv",
+      "bytes": 7204,
+      "lines": 28
+    },
+    {
+      "path": "scripts/bootstrap.ps1",
+      "bytes": 863,
+      "lines": 13
+    },
+    {
+      "path": "scripts/bootstrap.sh",
+      "bytes": 1069,
+      "lines": 15
+    },
+    {
+      "path": "scripts/build.ps1",
+      "bytes": 867,
+      "lines": 16
+    },
+    {
+      "path": "scripts/build.sh",
+      "bytes": 947,
+      "lines": 19
+    },
+    {
+      "path": "scripts/check_branding.ps1",
+      "bytes": 913,
+      "lines": 19
+    },
+    {
+      "path": "scripts/check_branding.sh",
+      "bytes": 1554,
+      "lines": 43
+    },
+    {
+      "path": "scripts/export_source_bundle.sh",
+      "bytes": 1986,
+      "lines": 69
+    },
+    {
+      "path": "scripts/qualify_local.ps1",
+      "bytes": 5379,
+      "lines": 109
+    },
+    {
+      "path": "scripts/qualify_local.sh",
+      "bytes": 5188,
+      "lines": 116
+    }
+  ]
+}

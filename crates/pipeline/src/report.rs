@@ -1,9 +1,10 @@
-use scancad_pattern_core::{DISPLAY_LOCKUP, ExportReport};
+use scancad_pattern_core::{ExportReport, DISPLAY_LOCKUP};
 
 pub fn format_export_summary(report: &ExportReport) -> String {
     format!(
-        "{DISPLAY_LOCKUP} | Export {} | Disposition: {:?} | Units: {} | Pieces: {} | Notches: {} | Drills: {} | Grains: {} | Internals: {} | Warnings: {}",
+        "{DISPLAY_LOCKUP} | Export {} | Label: {} | Disposition: {:?} | Units: {} | Pieces: {} | Notches: {} | Drills: {} | Grains: {} | Internals: {} | Warnings: {}",
         report.profile,
+        report.export_label.as_str(),
         report.disposition,
         report.units,
         report.piece_count,

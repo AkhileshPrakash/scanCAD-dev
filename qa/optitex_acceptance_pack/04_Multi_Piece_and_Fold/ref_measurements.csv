@@ -1,0 +1,2 @@
+project_id,export_label,piece_id,piece_name,style_code,size,side,quantity,material,on_fold,boundary_role,width_mm,height_mm,perimeter_mm,area_mm2,notches,drills,internal_lines,sa_edges,review_state
+prj_synth_p0,DRAFT_UNCALIBRATED,pc_ref_100x200,REF_RECT_100x200,REF-P1,TEST,Unspecified,1,Synthetic Calibration,false,Cut,100.000,200.000,600.000,20000.00,1,0,0,0,Proposed

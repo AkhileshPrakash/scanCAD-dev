@@ -1,0 +1,315 @@
+/app/applet/ (excluding target/ [2.4G], node_modules/ [0B], .git [absent], PROJECT_HANDOVER/)
+.gitignore (431B) [29L]
+AGENTS.md (2652B) [15L]
+AUTHORS (348B) [10L]
+BRANDING.md (3240B) [16L]
+BUGS.md (15369B) [38L]
+BUILD_STATUS.md (2182B) [18L]
+CHANGELOG.md (5241B) [49L]
+Cargo.lock (75840B)
+Cargo.toml (968B) [29L]
+DEADLINE_STATUS.md (2704B) [22L]
+DECISIONS.md (8506B) [80L]
+HANDOFF.md (6605B) [38L]
+INSTALL.md (3793B) [97L]
+INTEGRATION_REPORT.md (2198B) [21L]
+LICENSE (11357B) [201L]
+LOCAL_BUILD_AUDIT_REPORT.md (6908B) [112L]
+MASTER_PLAN.md (23682B) [238L]
+MODULE_STATUS.md (4483B) [20L]
+NEXT_ACTION.md (2407B) [15L]
+NOTICE (981B) [21L]
+QUESTIONS.md (1522B) [14L]
+README.md (2215B) [24L]
+RELEASE_GATE.md (873B) [17L]
+REQUIREMENTS_TRACE.csv (7443B) [21L]
+START_AI_STUDIO.md (3228B) [11L]
+STATUS.md (4362B) [48L]
+TASKS.md (8824B) [80L]
+TEAM_ROLES.md (3015B) [18L]
+TEST_RESULTS.json (2058B) [47L]
+THIRD_PARTY_NOTICES.md (28491B) [341L]
+TRADEMARKS.md (1354B) [14L]
+UPSTREAM_LOCK.json (4741B) [31L]
+WORK_LOG.md (3741B) [17L]
+metadata.json (263B) [5L]
+package.json (558B) [15L]
+rust-toolchain.toml (340B) [7L]
+.github/
+  workflows/
+    ci.yml (14646B) [322L]
+apps/
+  cli/
+    Cargo.toml (874B) [26L]
+    src/
+      main.rs (55455B) [1427L]
+    tests/
+      cli_workflows.rs (4491B) [140L]
+  desktop/
+    Cargo.toml (1181B) [33L]
+    src/
+      calibration.rs (3155B) [86L]
+      camera.rs (2479B) [63L]
+      canvas.rs (3092B) [92L]
+      export.rs (1809B) [59L]
+      lib.rs (489B) [14L]
+      main.rs (926B) [27L]
+      properties.rs (2167B) [60L]
+      ui_eframe.rs (173908B) [3563L]
+      workspace.rs (4894B) [157L]
+assets/
+  branding/
+    README.md (519B) [10L]
+crates/
+  apparel-dxf/
+    Cargo.toml (399B) [12L]
+    src/
+      aama.rs (489B) [11L]
+      astm.rs (555B) [12L]
+      audit.rs (34244B) [891L]
+      csv_export.rs (1935B) [51L]
+      lib.rs (1003B) [30L]
+      pdf.rs (20839B) [530L]
+      png_preview.rs (12034B) [338L]
+      qc_report.rs (13828B) [363L]
+      svg.rs (11148B) [265L]
+      tessellate.rs (3414B) [108L]
+      validation.rs (5077B) [125L]
+      writer.rs (16958B) [524L]
+    tests/
+      integration_roundtrip.rs (5933B) [149L]
+  calibration/
+    Cargo.toml (492B) [15L]
+    src/
+      charuco.rs (26954B) [794L]
+      checkerboard.rs (14351B) [439L]
+      homography.rs (8889B) [270L]
+      intrinsics.rs (7007B) [223L]
+      lib.rs (1037B) [26L]
+      opencv_adapter.rs (1036B) [24L]
+      profile.rs (884B) [25L]
+      quality.rs (678B) [14L]
+      targets.rs (3117B) [93L]
+  capture/
+    Cargo.toml (629B) [20L]
+    src/
+      backend_linux.rs (4091B) [120L]
+      backend_windows.rs (4198B) [121L]
+      decode.rs (25708B) [684L]
+      device.rs (18339B) [559L]
+      exif.rs (7855B) [221L]
+      file.rs (3482B) [102L]
+      lib.rs (1430B) [40L]
+      mtp.rs (12424B) [367L]
+      session.rs (9433B) [304L]
+      sha256.rs (4384B) [177L]
+  capture-linux/
+    Cargo.toml (350B) [14L]
+    build.rs (383B) [11L]
+    csrc/
+      linux_v4l2.c (7610B) [257L]
+    src/
+      lib.rs (11777B) [358L]
+  capture-windows/
+    Cargo.toml (379B) [14L]
+    build.rs (1109B) [37L]
+    csrc/
+      win_mf_camera.c (13552B) [447L]
+      win_wpd_mtp.c (5902B) [200L]
+    src/
+      lib.rs (14950B) [438L]
+  geometry/
+    Cargo.toml (475B) [15L]
+    src/
+      fit.rs (16594B) [579L]
+      lib.rs (1097B) [28L]
+      measurement.rs (6389B) [205L]
+      offset.rs (7883B) [217L]
+      qc.rs (17031B) [485L]
+      smooth.rs (3249B) [109L]
+      topology.rs (1498B) [54L]
+      transform.rs (19457B) [565L]
+  pattern-core/
+    Cargo.toml (402B) [11L]
+    src/
+      brand.rs (915B) [26L]
+      commands.rs (9308B) [291L]
+      lib.rs (1126B) [29L]
+      model.rs (9853B) [392L]
+      preferences.rs (13406B) [396L]
+      units.rs (3212B) [132L]
+      validation.rs (14015B) [395L]
+  pipeline/
+    Cargo.toml (672B) [20L]
+    examples/
+      corpus_and_bench.rs (35942B) [1133L]
+    src/
+      batch.rs (2612B) [101L]
+      digitize.rs (24066B) [668L]
+      jobs.rs (488B) [24L]
+      lib.rs (703B) [22L]
+      report.rs (598B) [17L]
+      session.rs (1992B) [56L]
+      workflow.rs (2625B) [64L]
+    tests/
+      photo_digitize_e2e.rs (21389B) [592L]
+  project-store/
+    Cargo.toml (343B) [11L]
+    src/
+      archive.rs (16835B) [424L]
+      atomic.rs (2233B) [72L]
+      folder.rs (12349B) [341L]
+      json_codec.rs (53278B) [1404L]
+      lib.rs (960B) [29L]
+      library.rs (4378B) [133L]
+      recovery.rs (4007B) [122L]
+      schema.rs (3652B) [101L]
+  vision/
+    Cargo.toml (508B) [16L]
+    src/
+      contours.rs (21326B) [710L]
+      feature_proposals.rs (13917B) [441L]
+      illumination.rs (10342B) [282L]
+      lib.rs (1350B) [31L]
+      opencv_adapter.rs (980B) [23L]
+      quality_checks.rs (10538B) [346L]
+      segment.rs (11651B) [357L]
+dist/
+  archives/
+    scancad-0.1.0-alpha.0-stage11-recovery-20261228T033717Z.tar.gz (593206B)
+    scancad-0.1.0-alpha.0-stage11-recovery-20261228T033717Z.tar.gz.sha256 (143B)
+docs/
+  01_PRODUCT_REQUIREMENTS.md (5180B) [35L]
+  02_ARCHITECTURE_CONTRACTS.md (7322B) [54L]
+  03_CAPTURE_DRIVERS_PHONE.md (7210B) [32L]
+  04_METROLOGY_VISION.md (6936B) [23L]
+  05_APPAREL_DXF.md (4149B) [16L]
+  06_UI_OPERATOR_WORKFLOW.md (3571B) [16L]
+  07_REPOSITORIES_REFERENCES.md (4755B) [41L]
+  08_EXECUTION_PHASES.md (5741B) [31L]
+  09_TEST_ACCEPTANCE.md (7323B) [38L]
+  10_BUILD_RELEASE.md (5778B) [36L]
+  11_HANDOFF_TEMPLATES.md (4520B) [62L]
+  12_PREVIOUS_CORE_BLUEPRINT.md (24954B) [166L]
+packaging/
+  linux/
+    README.md (1372B) [19L]
+    build_deb.sh (2531B) [70L]
+    build_portable_tarball.sh (1493B) [39L]
+  windows/
+    README.md (1375B) [19L]
+    package_portable.ps1 (2156B) [54L]
+    scancad_setup.nsi.template (2838B) [82L]
+qa/
+  HANDOFF_ANTIGRAVITY_CODEX.md (4986B) [75L]
+  acceptance_kit/
+    README.md (5431B) [61L]
+    SHA256SUMS.txt (464B) [5L]
+    generate_reference_kit.py (38790B) [764L]
+    ref_pattern_1to1_a4.svg (10675B) [111L]
+    ref_pattern_aama_draft.dxf (4112B) [892L]
+    ref_pattern_astm_draft.dxf (4112B) [892L]
+    ref_pattern_truth.json (11133B) [579L]
+    ref_rect_100x200_a4_portrait.svg (9229B) [100L]
+  dxf/
+    verify_dxf.py (11608B) [280L]
+  garment_corpus/
+    generated/
+      asymmetric_cutout.pgm (102663B)
+      asymmetric_cutout_aama.dxf (20048B) [4324L]
+      asymmetric_cutout_astm.dxf (20048B) [4324L]
+      bodice_back.pgm (101779B)
+      bodice_back_aama.dxf (9054B) [1940L]
+      bodice_back_astm.dxf (9054B) [1940L]
+      bodice_front.pgm (103839B)
+      bodice_front_aama.dxf (10948B) [2342L]
+      bodice_front_astm.dxf (10948B) [2342L]
+      collar.pgm (59415B)
+      collar_aama.dxf (10496B) [2296L]
+      collar_astm.dxf (10496B) [2296L]
+      cond_barrel_dist.pgm (103839B)
+      cond_barrel_dist_aama.dxf (11115B) [2382L]
+      cond_barrel_dist_astm.dxf (11115B) [2382L]
+      cond_blur_3x3.pgm (103839B)
+      cond_blur_3x3_aama.dxf (10353B) [2214L]
+      cond_blur_3x3_astm.dxf (10353B) [2214L]
+      cond_dark_mat.pgm (103839B)
+      cond_dark_mat_aama.dxf (10949B) [2342L]
+      cond_dark_mat_astm.dxf (10949B) [2342L]
+      cond_exif6_jpeg.jpg (4557B)
+      cond_exif6_jpeg_aama.dxf (10951B) [2342L]
+      cond_exif6_jpeg_astm.dxf (10951B) [2342L]
+      cond_noise_tex.pgm (103839B)
+      cond_noise_tex_aama.dxf (10950B) [2342L]
+      cond_noise_tex_astm.dxf (10950B) [2342L]
+      cond_perspective.pgm (103839B)
+      cond_perspective_aama.dxf (11951B) [2564L]
+      cond_perspective_astm.dxf (11951B) [2564L]
+      cond_shadow_ramp.pgm (103839B)
+      cond_shadow_ramp_aama.dxf (10952B) [2342L]
+      cond_shadow_ramp_astm.dxf (10952B) [2342L]
+      corpus_results.json (5257B) [32L]
+      pocket.pgm (50823B)
+      pocket_aama.dxf (3044B) [660L]
+      pocket_astm.dxf (3044B) [660L]
+      shorts_front.pgm (103474B)
+      shorts_front_aama.dxf (7276B) [1556L]
+      shorts_front_astm.dxf (7276B) [1556L]
+      sleeve.pgm (140729B)
+      sleeve_aama.dxf (15791B) [3398L]
+      sleeve_astm.dxf (15791B) [3398L]
+      asymmetric_cutout_proj/
+        project.json (56319B) [14L]
+      bodice_back_proj/
+        project.json (23686B) [14L]
+      bodice_front_proj/
+        project.json (30094B) [14L]
+      collar_proj/
+        project.json (30096B) [14L]
+      cond_barrel_dist_proj/
+        project.json (30641B) [14L]
+      cond_blur_3x3_proj/
+        project.json (28457B) [14L]
+      cond_dark_mat_proj/
+        project.json (30097B) [14L]
+      cond_exif6_jpeg_proj/
+        project.json (30088B) [14L]
+      cond_noise_tex_proj/
+        project.json (30100B) [14L]
+      cond_perspective_proj/
+        project.json (33894B) [14L]
+      cond_shadow_ramp_proj/
+        project.json (30106B) [14L]
+      pocket_proj/
+        project.json (5823B) [14L]
+      shorts_front_proj/
+        project.json (18552B) [14L]
+      sleeve_proj/
+        project.json (45573B) [14L]
+  manual/
+    CAPTURE_AND_SMOKE_CHECKLIST.md (9811B) [111L]
+    OPTITEX_PDS25_WORKSHEET.md (6535B) [73L]
+    PHYSICAL_METROLOGY_WORKSHEET.md (3946B) [45L]
+reports/
+  BUG_TRACKER.csv (9995B) [31L]
+  DASHBOARD.json (5388B) [85L]
+  DEVELOPMENT_TRACKER.csv (8712B) [28L]
+  MODULE_TRACKER.csv (3868B) [13L]
+  OWNER_TASKS.csv (2565B) [11L]
+  TEST_RESULTS.csv (7204B) [28L]
+scripts/
+  bootstrap.ps1 (863B) [13L]
+  bootstrap.sh (1069B) [15L]
+  build.ps1 (867B) [16L]
+  build.sh (947B) [19L]
+  check_branding.ps1 (913B) [19L]
+  check_branding.sh (1554B) [43L]
+  export_source_bundle.sh (1986B) [69L]
+  preview_status.mjs (10795B) [231L]
+  qualify_local.ps1 (5379B) [109L]
+  qualify_local.sh (5188B) [116L]
+
+Excluded build/cache/meta directories:
+  target/          (2.4G — debug/ test artifacts only; NO target/release/)
+  node_modules/    (0B — empty)
+  PROJECT_HANDOVER/ (newly created handover audit directory)

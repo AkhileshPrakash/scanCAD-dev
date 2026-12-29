@@ -1,0 +1,15 @@
+{
+  "name": "scancad-handoff-status",
+  "private": true,
+  "version": "0.1.0-alpha.0",
+  "type": "module",
+  "description": "Zero-dependency AI Studio container shim serving read-only handoff status for the native Rust scanCAD by Nexvora repository (NOT part of the desktop product).",
+  "scripts": {
+    "dev": "node scripts/preview_status.mjs",
+    "build": "node --check scripts/preview_status.mjs",
+    "lint": "node --check scripts/preview_status.mjs",
+    "start": "node scripts/preview_status.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

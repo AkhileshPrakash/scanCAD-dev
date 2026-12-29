@@ -1,9 +1,19 @@
-# Windows Packaging Skeleton — scanCAD by Nexvora
+# Windows x64 Packaging (MSVC) — scanCAD by Nexvora
 
-Target (`P7-T01`):
-- MSVC x64 release binary + lawful redistributable DLLs (OpenCV/VC runtime audited)
-- NSIS or WiX/MSI installer (`scanCAD-Setup-x64.exe`) + portable ZIP (`scanCAD-Portable-x64.zip`)
-- Uninstall preserves user project directories; opt-in shortcuts only; no security/antivirus bypasses
-- Include `LICENSE`, `AUTHORS`, `NOTICE`, `TRADEMARKS.md`, `THIRD_PARTY_NOTICES`, `SBOM.json`, `SHA256SUMS`
+Status: **`SCRIPTS_FIXED_UNVERIFIED_ON_WINDOWS`** (`scancad-cli.exe` -> `scancad.exe` fixed in BUG-021; native Windows build, NSIS compile, and clean install/uninstall smoke remain `NOT_RUN` until run on Windows 10/11 or GitHub Actions `windows-latest`).
 
-Status: `NOT_STARTED` (scheduled P7).
+## Artifacts
+- Portable ZIP: `dist/scanCAD-<version>-windows-x64-portable.zip` (`packaging/windows/package_portable.ps1`)
+  - Includes `scancad.exe`, `scancad-desktop.exe` (when built with `--features gui-eframe`), `LICENSE`, `NOTICE`, `AUTHORS`, `TRADEMARKS.md`, `README.md`, `BRANDING.md`, and `qa\OPTITEX_PDS25_WORKSHEET.md`.
+  - Automatically writes `<zip>.sha256`.
+- NSIS Installer: `dist/scanCAD-<version>-x64-setup.exe` (`packaging/windows/scancad_setup.nsi.template`)
+  - Supports `/DVERSION=...`, `/DOUT_DIR=...`, `/DTARGET_DIR=...`.
+  - Registers Add/Remove Programs (`HKLM\...\Uninstall\Nexvora.scanCAD`).
+  - Uninstall preserves user project folders, backups, and `%APPDATA%` settings.
+- Strictly excludes AI Studio container preview files (`package.json`, `scripts/preview_status.mjs`, `metadata.json`).
+
+## Run Qualification Locally (PowerShell)
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\qualify_local.ps1 -Version "0.1.0-alpha.0" -RunNsisSmoke
+```
+Check `dist\SHA256SUMS-windows.txt` and `dist\qualification-evidence-windows\`.

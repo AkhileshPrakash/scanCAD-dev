@@ -22,8 +22,8 @@ fn solve_linear_system<const N: usize>(mut a: [[f64; N]; N], mut b: [f64; N]) ->
     for col in 0..N {
         let mut pivot_row = col;
         let mut max_abs = a[col][col].abs();
-        for row in (col + 1)..N {
-            let val = a[row][col].abs();
+        for (row, a_row) in a.iter().enumerate().skip(col + 1) {
+            let val = a_row[col].abs();
             if val > max_abs {
                 max_abs = val;
                 pivot_row = row;
@@ -37,8 +37,8 @@ fn solve_linear_system<const N: usize>(mut a: [[f64; N]; N], mut b: [f64; N]) ->
             b.swap(col, pivot_row);
         }
         let pivot = a[col][col];
-        for j in col..N {
-            a[col][j] /= pivot;
+        for cell in &mut a[col][col..N] {
+            *cell /= pivot;
         }
         b[col] /= pivot;
         for row in 0..N {
@@ -214,10 +214,22 @@ mod tests {
     fn solves_exact_scale_and_flip_y() {
         // 4 px/mm (0.25 mm/px), image height 1600 px mapping to 400 mm height
         let pairs = [
-            (PixelPoint::new(0.0, 0.0).unwrap(), WorldPointMm::new(0.0, 400.0).unwrap()),
-            (PixelPoint::new(2400.0, 0.0).unwrap(), WorldPointMm::new(600.0, 400.0).unwrap()),
-            (PixelPoint::new(2400.0, 1600.0).unwrap(), WorldPointMm::new(600.0, 0.0).unwrap()),
-            (PixelPoint::new(0.0, 1600.0).unwrap(), WorldPointMm::new(0.0, 0.0).unwrap()),
+            (
+                PixelPoint::new(0.0, 0.0).unwrap(),
+                WorldPointMm::new(0.0, 400.0).unwrap(),
+            ),
+            (
+                PixelPoint::new(2400.0, 0.0).unwrap(),
+                WorldPointMm::new(600.0, 400.0).unwrap(),
+            ),
+            (
+                PixelPoint::new(2400.0, 1600.0).unwrap(),
+                WorldPointMm::new(600.0, 0.0).unwrap(),
+            ),
+            (
+                PixelPoint::new(0.0, 1600.0).unwrap(),
+                WorldPointMm::new(0.0, 0.0).unwrap(),
+            ),
         ];
         let check = CheckDistance {
             id: "chk1".into(),
@@ -235,10 +247,22 @@ mod tests {
     #[test]
     fn rejects_collinear_points() {
         let pairs = [
-            (PixelPoint::new(0.0, 0.0).unwrap(), WorldPointMm::new(0.0, 0.0).unwrap()),
-            (PixelPoint::new(100.0, 0.0).unwrap(), WorldPointMm::new(100.0, 0.0).unwrap()),
-            (PixelPoint::new(200.0, 0.0).unwrap(), WorldPointMm::new(200.0, 0.0).unwrap()),
-            (PixelPoint::new(300.0, 0.0).unwrap(), WorldPointMm::new(300.0, 0.0).unwrap()),
+            (
+                PixelPoint::new(0.0, 0.0).unwrap(),
+                WorldPointMm::new(0.0, 0.0).unwrap(),
+            ),
+            (
+                PixelPoint::new(100.0, 0.0).unwrap(),
+                WorldPointMm::new(100.0, 0.0).unwrap(),
+            ),
+            (
+                PixelPoint::new(200.0, 0.0).unwrap(),
+                WorldPointMm::new(200.0, 0.0).unwrap(),
+            ),
+            (
+                PixelPoint::new(300.0, 0.0).unwrap(),
+                WorldPointMm::new(300.0, 0.0).unwrap(),
+            ),
         ];
         let t = solve_planar_homography("t_bad", None, &pairs, &[]);
         assert_eq!(t.status, CalibrationStatus::Rejected);

@@ -15,3 +15,6 @@ scancad-calibration = { path = "../calibration" }
 scancad-vision = { path = "../vision" }
 scancad-geometry = { path = "../geometry" }
 scancad-apparel-dxf = { path = "../apparel-dxf" }
+
+[dev-dependencies]
+png = "=0.18.1"

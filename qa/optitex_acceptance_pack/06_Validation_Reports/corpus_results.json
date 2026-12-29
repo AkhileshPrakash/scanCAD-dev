@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "synthetic": true,
+  "optitex_verified": false,
+  "passed": 14,
+  "total": 14,
+  "patterns": [
+    {"name":"bodice_front","width_mm":295.0,"height_mm":440.0,"holes":1,"description":"Bodice front with curved neckline/armhole, side V-notch, and bust drill cutout"},
+    {"name":"bodice_back","width_mm":280.0,"height_mm":450.0,"holes":1,"description":"Bodice back with shallow neckline, curved armhole, side notch, and interior hole"},
+    {"name":"sleeve","width_mm":340.0,"height_mm":480.0,"holes":0,"description":"Set-in sleeve with bell cap curve and tapered underarm seams"},
+    {"name":"collar","width_mm":420.0,"height_mm":77.5,"holes":0,"description":"Gently arched shirt collar band"},
+    {"name":"pocket","width_mm":150.0,"height_mm":170.0,"holes":1,"description":"Rounded-corner patch pocket with placement eyelet hole"},
+    {"name":"shorts_front","width_mm":280.0,"height_mm":390.0,"holes":0,"description":"Shorts front panel with curved front rise and crotch extension"},
+    {"name":"asymmetric_cutout","width_mm":320.0,"height_mm":252.0,"holes":2,"description":"Asymmetric curved panel with two distinct interior cutouts"}
+  ],
+  "results": [
+    {"fixture":"bodice_front","condition":"ortho_light_png","pieces_got":1,"pieces_expected":1,"holes_got":1,"holes_expected":1,"w_mm":294.10,"h_mm":439.24,"dw_mm":0.90,"dh_mm":0.76,"curve_max_mm":0.000,"curve_rms_mm":0.000,"aama_valid":true,"astm_valid":true,"label":"DRAFT_UNCALIBRATED","pass":true},
+    {"fixture":"bodice_back","condition":"ortho_light_png","pieces_got":1,"pieces_expected":1,"holes_got":1,"holes_expected":1,"w_mm":278.91,"h_mm":449.22,"dw_mm":1.09,"dh_mm":0.78,"curve_max_mm":0.000,"curve_rms_mm":0.000,"aama_valid":true,"astm_valid":true,"label":"DRAFT_UNCALIBRATED","pass":true},
+    {"fixture":"sleeve","condition":"ortho_light_png","pieces_got":1,"pieces_expected":1,"holes_got":0,"holes_expected":0,"w_mm":339.17,"h_mm":479.17,"dw_mm":0.83,"dh_mm":0.83,"curve_max_mm":0.000,"curve_rms_mm":0.000,"aama_valid":true,"astm_valid":true,"label":"DRAFT_UNCALIBRATED","pass":true},
+    {"fixture":"collar","condition":"ortho_light_png","pieces_got":1,"pieces_expected":1,"holes_got":0,"holes_expected":0,"w_mm":419.42,"h_mm":76.42,"dw_mm":0.58,"dh_mm":1.08,"curve_max_mm":0.000,"curve_rms_mm":0.000,"aama_valid":true,"astm_valid":true,"label":"DRAFT_UNCALIBRATED","pass":true},
+    {"fixture":"pocket","condition":"ortho_light_png","pieces_got":1,"pieces_expected":1,"holes_got":1,"holes_expected":1,"w_mm":149.64,"h_mm":169.70,"dw_mm":0.36,"dh_mm":0.30,"curve_max_mm":0.000,"curve_rms_mm":0.000,"aama_valid":true,"astm_valid":true,"label":"DRAFT_UNCALIBRATED","pass":true},
+    {"fixture":"shorts_front","condition":"ortho_light_png","pieces_got":1,"pieces_expected":1,"holes_got":0,"holes_expected":0,"w_mm":279.64,"h_mm":389.32,"dw_mm":0.36,"dh_mm":0.68,"curve_max_mm":0.000,"curve_rms_mm":0.000,"aama_valid":true,"astm_valid":true,"label":"DRAFT_UNCALIBRATED","pass":true},
+    {"fixture":"asymmetric_cutout","condition":"ortho_light_png","pieces_got":1,"pieces_expected":1,"holes_got":2,"holes_expected":2,"w_mm":319.56,"h_mm":251.11,"dw_mm":0.44,"dh_mm":0.86,"curve_max_mm":0.000,"curve_rms_mm":0.000,"aama_valid":true,"astm_valid":true,"label":"DRAFT_UNCALIBRATED","pass":true},
+    {"fixture":"asymmetric_cutout","condition":"dark_mat_auto_polarity","pieces_got":1,"pieces_expected":1,"holes_got":2,"holes_expected":2,"w_mm":319.56,"h_mm":251.11,"dw_mm":0.44,"dh_mm":0.86,"curve_max_mm":0.000,"curve_rms_mm":0.000,"polarity":"LightOnDark","tol_mm":3.0,"pass":true},
+    {"fixture":"bodice_front","condition":"illumination_gradient","pieces_got":1,"pieces_expected":1,"holes_got":1,"holes_expected":1,"w_mm":294.10,"h_mm":439.24,"dw_mm":0.90,"dh_mm":0.76,"curve_max_mm":0.000,"curve_rms_mm":0.000,"polarity":"DarkOnLight","tol_mm":4.5,"pass":true},
+    {"fixture":"bodice_front","condition":"mild_blur_3x3","pieces_got":1,"pieces_expected":1,"holes_got":1,"holes_expected":1,"w_mm":294.10,"h_mm":439.24,"dw_mm":0.90,"dh_mm":0.76,"curve_max_mm":0.000,"curve_rms_mm":0.000,"polarity":"DarkOnLight","tol_mm":4.5,"pass":true},
+    {"fixture":"bodice_front","condition":"textured_mat_noise","pieces_got":1,"pieces_expected":1,"holes_got":1,"holes_expected":1,"w_mm":294.10,"h_mm":439.24,"dw_mm":0.90,"dh_mm":0.76,"curve_max_mm":0.000,"curve_rms_mm":0.000,"polarity":"DarkOnLight","tol_mm":4.5,"pass":true},
+    {"fixture":"bodice_front","condition":"perspective_keystone","pieces_got":1,"pieces_expected":1,"holes_got":1,"holes_expected":1,"w_mm":294.86,"h_mm":439.22,"dw_mm":0.14,"dh_mm":0.78,"curve_max_mm":0.895,"curve_rms_mm":0.129,"polarity":"DarkOnLight","tol_mm":3.0,"pass":true},
+    {"fixture":"asymmetric_cutout","condition":"exif_orient6_jpg","pieces_got":1,"pieces_expected":1,"holes_got":2,"holes_expected":2,"w_mm":318.36,"h_mm":248.37,"dw_mm":1.64,"dh_mm":3.60,"curve_max_mm":0.000,"curve_rms_mm":0.000,"polarity":"DarkOnLight","tol_mm":8.0,"pass":true},
+    {"fixture":"bodice_front","condition":"barrel_distortion_k1","pieces_got":1,"pieces_expected":1,"holes_got":1,"holes_expected":1,"w_mm":297.92,"h_mm":446.11,"dw_mm":2.92,"dh_mm":6.11,"curve_max_mm":0.000,"curve_rms_mm":0.000,"polarity":"DarkOnLight","tol_mm":16.0,"pass":true}
+  ]
+}

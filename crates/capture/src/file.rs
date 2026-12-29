@@ -48,7 +48,7 @@ pub fn inspect_image_header(bytes: &[u8]) -> Result<ImageHeader, String> {
             if seg_len < 2 || i + seg_len > bytes.len() {
                 return Err("Truncated or malformed JPEG segment.".to_string());
             }
-            if matches!(marker, 0xC0 | 0xC1 | 0xC2) && i + 7 <= bytes.len() {
+            if matches!(marker, 0xC0..=0xC2) && i + 7 <= bytes.len() {
                 let h = u16::from_be_bytes([bytes[i + 3], bytes[i + 4]]) as u32;
                 let w = u16::from_be_bytes([bytes[i + 5], bytes[i + 6]]) as u32;
                 validate_dims(w, h)?;

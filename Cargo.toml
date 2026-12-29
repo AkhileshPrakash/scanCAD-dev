@@ -4,6 +4,8 @@ members = [
     "crates/pattern-core",
     "crates/project-store",
     "crates/capture",
+    "crates/capture-linux",
+    "crates/capture-windows",
     "crates/calibration",
     "crates/vision",
     "crates/geometry",
@@ -19,7 +21,6 @@ edition = "2021"
 license = "Apache-2.0"
 authors = ["Nexvora <LEGAL_COPYRIGHT_HOLDER_PENDING_CONFIRMATION>"]
 repository = "https://github.com/AkhileshPrakash/scanCAD"
-description = "scanCAD by Nexvora — offline native textile pattern digitizer and apparel DXF exchange"
 
 # NOTE: Third-party dependencies (serde, serde_json, thiserror, tracing, clap,
 # sha2, kurbo, opencv, eframe, egui, rfd, proptest, tempfile) are intentionally NOT

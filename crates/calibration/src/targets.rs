@@ -18,7 +18,9 @@ impl FiducialBoardConfig {
             height_mm: 400.0,
             margin_mm: 20.0,
             marker_size_mm: 30.0,
-            title: "scanCAD by Nexvora - Configurable Fiducial Reference Sheet (MEASURE ACTUAL PRINT)".to_string(),
+            title:
+                "scanCAD by Nexvora - Configurable Fiducial Reference Sheet (MEASURE ACTUAL PRINT)"
+                    .to_string(),
         }
     }
 }

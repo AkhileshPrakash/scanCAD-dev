@@ -1,5 +1,7 @@
-# P0 template: confirm and pin exact tested stable patch version on the local build host.
-# Never fabricate an unverified toolchain version or commit hash.
+# Pinned stable toolchain verified during the 94/94 native Linux release-test pass
+# (rustc 1.100.1 released 2026-11-27, rustfmt 1.11.0-stable, clippy 0.1.100).
+# Update intentionally when upgrading toolchain and re-run the full qualification workflow.
 [toolchain]
-channel = "stable"
+channel = "1.100.1"
 components = ["rustfmt", "clippy"]
+profile = "minimal"

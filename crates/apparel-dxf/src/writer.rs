@@ -2,16 +2,20 @@ use std::collections::HashSet;
 
 use scancad_geometry::{bounding_box, is_ccw};
 use scancad_pattern_core::{
-    BoundaryRole, DISPLAY_LOCKUP, ExportDisposition, ExportReport, FeatureStatus, NotchKind,
-    Project, Severity, ValidationFinding, WorldPointMm,
+    classify_export_label, BoundaryRole, ExportDisposition, ExportLabel, ExportReport,
+    FeatureStatus, NotchKind, Project, Severity, ValidationFinding, WorldPointMm, DISPLAY_LOCKUP,
 };
 
-use crate::{aama, astm, validation::validate_for_dialect};
+use crate::{
+    aama, astm,
+    tessellate::{tessellate_contour_path, DEFAULT_CHORD_TOLERANCE_MM},
+    validation::validate_for_dialect,
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DxfDialect {
     Aama,
-    Astmm,
+    Astm,
     Generic,
 }
 
@@ -56,6 +60,21 @@ pub fn sanitize_dxf_name(raw: &str) -> String {
     } else {
         trimmed
     }
+}
+
+fn sanitize_dxf_meta(raw: &str) -> String {
+    raw.trim()
+        .chars()
+        .map(|ch| {
+            if ch.is_ascii_graphic() {
+                ch
+            } else if ch.is_whitespace() {
+                '_'
+            } else {
+                '?'
+            }
+        })
+        .collect::<String>()
 }
 
 fn pair(out: &mut String, code: i32, val: &str) {
@@ -114,16 +133,19 @@ fn write_text(out: &mut String, layer: &str, pos: WorldPointMm, height: f64, tex
 pub fn export_draft_dxf(project: &Project, dialect: DxfDialect) -> Result<DxfExportResult, String> {
     let findings = validate_for_dialect(project, dialect);
     if findings.iter().any(|f| f.severity == Severity::Error) {
-        return Err("Export blocked due to validation errors. Resolve errors before exporting.".to_string());
+        return Err(
+            "Export blocked due to validation errors. Resolve errors before exporting.".to_string(),
+        );
     }
 
-    let (cut_l, sew_l, notch_l, grain_l, int_l, drill_l, text_l) = match dialect {
+    let (cut_l, sew_l, notch_l, grain_l, int_l, cutout_l, drill_l, text_l) = match dialect {
         DxfDialect::Generic => (
             "CUT_BOUNDARY",
             "SEW_LINE",
             "NOTCH",
             "GRAINLINE",
             "INTERNAL",
+            "CUTOUT",
             "DRILL",
             "ANNOTATION",
         ),
@@ -133,6 +155,7 @@ pub fn export_draft_dxf(project: &Project, dialect: DxfDialect) -> Result<DxfExp
             aama::LAYER_NOTCH,
             aama::LAYER_GRAIN,
             aama::LAYER_INTERNAL,
+            aama::LAYER_CUTOUT,
             aama::LAYER_DRILL,
             aama::LAYER_TEXT,
         ),
@@ -142,18 +165,38 @@ pub fn export_draft_dxf(project: &Project, dialect: DxfDialect) -> Result<DxfExp
             astm::LAYER_NOTCH,
             astm::LAYER_GRAIN,
             astm::LAYER_INTERNAL,
+            astm::LAYER_CUTOUT,
             astm::LAYER_DRILL,
             astm::LAYER_TEXT,
         ),
     };
 
+    let export_label = classify_export_label(project, &findings);
     let mut dxf = String::new();
     pair(
         &mut dxf,
         999,
-        &format!("{DISPLAY_LOCKUP} - DRAFT {} R12 ASCII (UNVERIFIED IN OPTITEX)", dialect.as_str()),
+        &format!(
+            "{DISPLAY_LOCKUP} - {} {} R12 ASCII (OPTITEX PDS 25 TEST REQUIRED)",
+            export_label.as_str(),
+            dialect.as_str()
+        ),
     );
-    pair(&mut dxf, 999, &format!("PROJECT={} REV={} UNITS=MM SCALE=1:1", project.project_id, project.revision));
+    if export_label == ExportLabel::DraftUncalibrated {
+        pair(
+            &mut dxf,
+            999,
+            "WARNING: DRAFT_UNCALIBRATED - PHYSICAL SCALE UNVERIFIED (GEOMETRY UNALTERED)",
+        );
+    }
+    pair(
+        &mut dxf,
+        999,
+        &format!(
+            "PROJECT={} REV={} UNITS=MM SCALE=1:1",
+            project.project_id, project.revision
+        ),
+    );
 
     // HEADER
     pair(&mut dxf, 0, "SECTION");
@@ -171,7 +214,9 @@ pub fn export_draft_dxf(project: &Project, dialect: DxfDialect) -> Result<DxfExp
     pair(&mut dxf, 2, "TABLES");
     pair(&mut dxf, 0, "TABLE");
     pair(&mut dxf, 2, "LAYER");
-    let layers = ["0", cut_l, sew_l, notch_l, grain_l, int_l, drill_l, text_l];
+    let layers = [
+        "0", cut_l, sew_l, notch_l, grain_l, int_l, cutout_l, drill_l, text_l,
+    ];
     pair(&mut dxf, 70, &layers.len().to_string());
     for l in layers {
         pair(&mut dxf, 0, "LAYER");
@@ -203,7 +248,7 @@ pub fn export_draft_dxf(project: &Project, dialect: DxfDialect) -> Result<DxfExp
             n += 1;
         }
 
-        let verts = piece.cut_boundary.vertices();
+        let verts = tessellate_contour_path(&piece.cut_boundary, DEFAULT_CHORD_TOLERANCE_MM);
         let (min_x, min_y, max_x, max_y) = bounding_box(&verts).unwrap_or((0.0, 0.0, 0.0, 0.0));
         let origin = WorldPointMm::new(min_x, min_y).unwrap_or(WorldPointMm { x: 0.0, y: 0.0 });
         insertions.push((blk.clone(), origin));
@@ -230,9 +275,38 @@ pub fn export_draft_dxf(project: &Project, dialect: DxfDialect) -> Result<DxfExp
         } else {
             cut_l
         };
-        write_polyline(&mut dxf, boundary_layer, &ordered, piece.cut_boundary.closed);
+        write_polyline(
+            &mut dxf,
+            boundary_layer,
+            &ordered,
+            piece.cut_boundary.closed,
+        );
 
-        for notch in piece.notches.iter().filter(|n| n.status != FeatureStatus::Rejected) {
+        if piece.boundary_role != BoundaryRole::Sew {
+            if let Some(sew) = &piece.sew_boundary {
+                let sew_verts = tessellate_contour_path(sew, DEFAULT_CHORD_TOLERANCE_MM);
+                let mut sew_ordered: Vec<WorldPointMm> =
+                    sew_verts.iter().copied().map(local).collect();
+                if sew.closed && !is_ccw(&sew_verts) {
+                    sew_ordered.reverse();
+                }
+                write_polyline(&mut dxf, sew_l, &sew_ordered, sew.closed);
+            }
+        }
+
+        for hole in &piece.holes {
+            let hpts: Vec<WorldPointMm> = tessellate_contour_path(hole, DEFAULT_CHORD_TOLERANCE_MM)
+                .into_iter()
+                .map(local)
+                .collect();
+            write_polyline(&mut dxf, cutout_l, &hpts, hole.closed);
+        }
+
+        for notch in piece
+            .notches
+            .iter()
+            .filter(|n| n.status != FeatureStatus::Rejected)
+        {
             notch_count += 1;
             let a = local(notch.anchor);
             let (nx, ny) = notch.inward_normal;
@@ -244,26 +318,53 @@ pub fn export_draft_dxf(project: &Project, dialect: DxfDialect) -> Result<DxfExp
             match notch.kind {
                 NotchKind::V if notch.width_mm > 0.0 => {
                     let hw = notch.width_mm * 0.5;
-                    let p1 = WorldPointMm { x: a.x - tx * hw, y: a.y - ty * hw };
-                    let p2 = WorldPointMm { x: a.x + tx * hw, y: a.y + ty * hw };
+                    let p1 = WorldPointMm {
+                        x: a.x - tx * hw,
+                        y: a.y - ty * hw,
+                    };
+                    let p2 = WorldPointMm {
+                        x: a.x + tx * hw,
+                        y: a.y + ty * hw,
+                    };
                     write_line(&mut dxf, notch_l, p1, tip);
                     write_line(&mut dxf, notch_l, tip, p2);
                 }
                 NotchKind::U if notch.width_mm > 0.0 => {
                     let hw = notch.width_mm * 0.5;
-                    let p1 = WorldPointMm { x: a.x - tx * hw, y: a.y - ty * hw };
-                    let p2 = WorldPointMm { x: tip.x - tx * hw, y: tip.y - ty * hw };
-                    let p3 = WorldPointMm { x: tip.x + tx * hw, y: tip.y + ty * hw };
-                    let p4 = WorldPointMm { x: a.x + tx * hw, y: a.y + ty * hw };
+                    let p1 = WorldPointMm {
+                        x: a.x - tx * hw,
+                        y: a.y - ty * hw,
+                    };
+                    let p2 = WorldPointMm {
+                        x: tip.x - tx * hw,
+                        y: tip.y - ty * hw,
+                    };
+                    let p3 = WorldPointMm {
+                        x: tip.x + tx * hw,
+                        y: tip.y + ty * hw,
+                    };
+                    let p4 = WorldPointMm {
+                        x: a.x + tx * hw,
+                        y: a.y + ty * hw,
+                    };
                     write_polyline(&mut dxf, notch_l, &[p1, p2, p3, p4], false);
                 }
                 _ => write_line(&mut dxf, notch_l, a, tip),
             }
         }
 
-        for drill in piece.drill_points.iter().filter(|d| d.status != FeatureStatus::Rejected) {
+        for drill in piece
+            .drill_points
+            .iter()
+            .filter(|d| d.status != FeatureStatus::Rejected)
+        {
             drill_count += 1;
-            write_circle(&mut dxf, drill_l, local(drill.position), (drill.diameter_mm * 0.5).max(0.5));
+            write_circle(
+                &mut dxf,
+                drill_l,
+                local(drill.position),
+                (drill.diameter_mm * 0.5).max(0.5),
+            );
         }
 
         if let Some(grain) = &piece.grain_line {
@@ -273,9 +374,17 @@ pub fn export_draft_dxf(project: &Project, dialect: DxfDialect) -> Result<DxfExp
             }
         }
 
-        for line in piece.internal_lines.iter().filter(|l| l.status != FeatureStatus::Rejected) {
+        for line in piece
+            .internal_lines
+            .iter()
+            .filter(|l| l.status != FeatureStatus::Rejected)
+        {
             internal_count += 1;
-            let pts: Vec<WorldPointMm> = line.path.vertices().into_iter().map(local).collect();
+            let pts: Vec<WorldPointMm> =
+                tessellate_contour_path(&line.path, DEFAULT_CHORD_TOLERANCE_MM)
+                    .into_iter()
+                    .map(local)
+                    .collect();
             write_polyline(&mut dxf, int_l, &pts, line.path.closed);
         }
 
@@ -283,13 +392,20 @@ pub fn export_draft_dxf(project: &Project, dialect: DxfDialect) -> Result<DxfExp
             x: (max_x - min_x) * 0.1,
             y: (max_y - min_y) * 0.5,
         };
-        write_text(
-            &mut dxf,
-            text_l,
-            label_pos,
-            5.0,
-            &format!("PIECE={blk} QTY={}{}", piece.quantity, if piece.on_fold { " ON_FOLD" } else { "" }),
-        );
+        let mut meta = format!("PIECE={blk} QTY={}", piece.quantity);
+        if !piece.style_code.trim().is_empty() {
+            meta.push_str(&format!(" STYLE={}", sanitize_dxf_meta(&piece.style_code)));
+        }
+        if !piece.size.trim().is_empty() {
+            meta.push_str(&format!(" SIZE={}", sanitize_dxf_meta(&piece.size)));
+        }
+        if !piece.material.trim().is_empty() {
+            meta.push_str(&format!(" MAT={}", sanitize_dxf_meta(&piece.material)));
+        }
+        if piece.on_fold {
+            meta.push_str(" ON_FOLD");
+        }
+        write_text(&mut dxf, text_l, label_pos, 5.0, &meta);
 
         pair(&mut dxf, 0, "ENDBLK");
     }
@@ -332,11 +448,32 @@ pub fn export_draft_dxf(project: &Project, dialect: DxfDialect) -> Result<DxfExp
             grain_count,
             internal_count,
             tessellation_chord_mm: 0.25,
-            disposition: ExportDisposition::Draft,
+            disposition: if export_label == ExportLabel::ProductionCandidate {
+                ExportDisposition::Reviewed
+            } else {
+                ExportDisposition::Draft
+            },
+            export_label,
             warnings,
         },
         findings,
     })
+}
+
+/// Exports only selected pieces (by piece ID) into a DXF result, enabling separate or filtered export.
+pub fn export_selected_pieces_dxf(
+    project: &Project,
+    piece_ids: &[String],
+    dialect: DxfDialect,
+) -> Result<DxfExportResult, String> {
+    let mut subset = project.clone();
+    subset
+        .pieces
+        .retain(|p| piece_ids.iter().any(|id| id == &p.id));
+    if subset.pieces.is_empty() {
+        return Err("No matching pattern pieces selected for DXF export.".to_string());
+    }
+    export_draft_dxf(&subset, dialect)
 }
 
 #[cfg(test)]
@@ -358,14 +495,18 @@ mod tests {
             source_id: None,
             transform_id: None,
             name: "REF_RECT_100x200".into(),
+            style_code: "REF".into(),
             size: "TEST".into(),
             quantity: 1,
             material: "".into(),
+            side: scancad_pattern_core::PieceSide::Unspecified,
             on_fold: false,
+            fold_edge_index: None,
             boundary_role: BoundaryRole::Cut,
             raw_contour: pts.clone(),
             cut_boundary: ContourPath::from_polyline(&pts, true),
             sew_boundary: None,
+            edge_seam_allowances: Vec::new(),
             holes: Vec::new(),
             internal_lines: Vec::new(),
             notches: Vec::new(),
@@ -373,6 +514,7 @@ mod tests {
             grain_line: None,
             evidence: EvidenceSource::Synthetic,
             provenance_note: "Synthetic unit test".into(),
+            operator_notes: String::new(),
             review_state: FeatureStatus::Proposed,
         });
         let res = export_draft_dxf(&prj, DxfDialect::Aama).expect("draft export");
@@ -380,6 +522,8 @@ mod tests {
         assert!(res.dxf_ascii.contains("INSERT"));
         assert!(res.dxf_ascii.contains("100.0000"));
         assert!(res.dxf_ascii.contains("200.0000"));
+        assert!(res.dxf_ascii.contains("DRAFT_UNCALIBRATED"));
+        assert_eq!(res.report.export_label, ExportLabel::DraftUncalibrated);
         assert_eq!(res.report.disposition, ExportDisposition::Draft);
     }
 }

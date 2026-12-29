@@ -1,8 +1,47 @@
 {
-  "schema": 1,
-  "candidate": null,
-  "environment": "AI Studio Node.js 22.24.0 browser preview container (no Rust/OpenCV/Optitex)",
-  "results": [],
-  "summary": "NOT_RUN",
-  "notes": "Physical metrology, native Rust unit/integration tests, ezdxf independent audit, and licensed Optitex PDS 25 imports have NOT been executed."
+  "schema": 2,
+  "candidate": "scanCAD-0.1.0-alpha.0-windows-mf-wpd-corpus-perf-checkpoint",
+  "environment": "AI Studio Linux x86_64 container (4 vCPU, 4.0 GiB RAM, Debian 12 gVisor; rustc 1.100.1, cargo 1.100.1, llvm-mingw-20261215-ucrt clang 23.1.8, Debian 12 NSIS v3.08; no physical Windows, no UVC camera, no M20 phone, no Intel i3 hardware, no ezdxf on recycled container, no Optitex PDS 25).",
+  "summary": {
+    "rust_workspace_passed": 96,
+    "rust_workspace_failed": 0,
+    "rust_workspace_ignored": 0,
+    "garment_corpus_passed": 14,
+    "garment_corpus_total": 14,
+    "corpus_dxf_audit_passed": 28,
+    "windows_capture_clippy": "PASS (x86_64-pc-windows-gnullvm, -D warnings)"
+  },
+  "by_crate": {
+    "scancad-apparel-dxf": 12,
+    "scancad-apparel-dxf::integration_roundtrip": 1,
+    "scancad-calibration": 9,
+    "scancad-capture": 19,
+    "scancad-capture-windows": 2,
+    "scancad-cli": 0,
+    "scancad-desktop": 2,
+    "scancad-geometry": 12,
+    "scancad-pattern-core": 10,
+    "scancad-pipeline": 3,
+    "scancad-pipeline::photo_digitize_e2e": 4,
+    "scancad-project-store": 12,
+    "scancad-vision": 10
+  },
+  "benchmarks_container_only": {
+    "evidence_baseline": "dist/qualification-evidence/perf_baseline.json",
+    "evidence_after": "dist/qualification-evidence/perf_after.json",
+    "2mp": { "before_ms": 186.8, "after_ms": 156.25, "before_mib": 60.7, "after_mib": 28.12 },
+    "8mp": { "before_ms": 971.6, "after_ms": 576.75, "before_mib": 181.4, "after_mib": 85.25 },
+    "12mp": { "before_ms": 1462.9, "after_ms": 894.55, "before_mib": 271.7, "after_mib": 115.53 },
+    "batch_4x_8mp": { "before_ms": 936.6, "after_ms": 480.55, "before_mib": 181.7, "after_mib": 101.27 }
+  },
+  "not_run": [
+    "live_windows_10_11_runtime_and_msvc",
+    "live_uvc_camera_hardware",
+    "physical_samsung_galaxy_m20_usb_mtp",
+    "physical_intel_i3_8gb_laptop_performance",
+    "ezdxf_independent_python_check_on_recycled_container",
+    "live_linux_x11_wayland_gui",
+    "optitex_pds_25_import",
+    "OWN-01_legal_copyright_holder"
+  ]
 }

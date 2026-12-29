@@ -10,12 +10,7 @@ fn ccw_turn(a: WorldPointMm, b: WorldPointMm, c: WorldPointMm) -> bool {
     (c.y - a.y) * (b.x - a.x) > (b.y - a.y) * (c.x - a.x)
 }
 
-fn segments_intersect(
-    a: WorldPointMm,
-    b: WorldPointMm,
-    c: WorldPointMm,
-    d: WorldPointMm,
-) -> bool {
+fn segments_intersect(a: WorldPointMm, b: WorldPointMm, c: WorldPointMm, d: WorldPointMm) -> bool {
     ccw_turn(a, c, d) != ccw_turn(b, c, d) && ccw_turn(a, b, c) != ccw_turn(a, b, d)
 }
 

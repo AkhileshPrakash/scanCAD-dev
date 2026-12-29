@@ -1,4 +1,4 @@
-use scancad_pattern_core::WorldPointMm;
+use scancad_pattern_core::{ContourPath, DisplayUnit, Mm, Segment, WorldPointMm};
 
 pub fn signed_area_mm2(points: &[WorldPointMm]) -> f64 {
     if points.len() < 3 {
@@ -108,6 +108,67 @@ pub fn project_point_to_contour(
     best
 }
 
+/// Approximates cubic Bézier arc length using adaptive subdivision (`steps` chord samples).
+pub fn segment_length_mm(segment: &Segment, cubic_steps: usize) -> f64 {
+    match segment {
+        Segment::Line { start, end, .. } => start.distance_mm(*end),
+        Segment::Cubic {
+            start, c1, c2, end, ..
+        } => {
+            let steps = cubic_steps.max(8);
+            let mut total = 0.0;
+            let mut prev = *start;
+            for i in 1..=steps {
+                let t = i as f64 / steps as f64;
+                let u = 1.0 - t;
+                let b0 = u * u * u;
+                let b1 = 3.0 * u * u * t;
+                let b2 = 3.0 * u * t * t;
+                let b3 = t * t * t;
+                let cur = WorldPointMm {
+                    x: b0 * start.x + b1 * c1.x + b2 * c2.x + b3 * end.x,
+                    y: b0 * start.y + b1 * c1.y + b2 * c2.y + b3 * end.y,
+                };
+                total += prev.distance_mm(cur);
+                prev = cur;
+            }
+            total
+        }
+    }
+}
+
+/// Computes total perimeter or open curve length across lines and cubic Bézier segments in mm.
+pub fn contour_path_length_mm(path: &ContourPath, cubic_steps: usize) -> f64 {
+    path.segments
+        .iter()
+        .map(|s| segment_length_mm(s, cubic_steps))
+        .sum()
+}
+
+/// Formats an internal mm distance for UI/CSV display in `mm`, `cm`, or `in`.
+pub fn format_length_display(mm: f64, unit: DisplayUnit) -> String {
+    let Some(val) = Mm::new(mm) else {
+        return "UNKNOWN".to_string();
+    };
+    match unit {
+        DisplayUnit::Mm => format!("{:.2} mm", val.to_display(DisplayUnit::Mm)),
+        DisplayUnit::Cm => format!("{:.2} cm", val.to_display(DisplayUnit::Cm)),
+        DisplayUnit::Inch => format!("{:.3} in", val.to_display(DisplayUnit::Inch)),
+    }
+}
+
+/// Relocates an edge-anchored notch onto the nearest updated contour edge or flags if shifted > `max_drift_mm`.
+pub fn relocate_notch_or_flag(
+    old_anchor: WorldPointMm,
+    updated_contour: &[WorldPointMm],
+    closed: bool,
+    max_drift_mm: f64,
+) -> Option<(EdgeProjection, bool)> {
+    let proj = project_point_to_contour(old_anchor, updated_contour, closed)?;
+    let drifted = proj.distance_mm > max_drift_mm;
+    Some((proj, drifted))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -122,5 +183,23 @@ mod tests {
         ];
         assert!((signed_area_mm2(&rect) - 20_000.0).abs() < 1e-9);
         assert!((perimeter_mm(&rect, true) - 600.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn measures_curved_path_and_formats_units() {
+        let path = ContourPath {
+            closed: false,
+            segments: vec![Segment::Cubic {
+                id: "c0".into(),
+                start: WorldPointMm { x: 0.0, y: 0.0 },
+                c1: WorldPointMm { x: 0.0, y: 50.0 },
+                c2: WorldPointMm { x: 100.0, y: 50.0 },
+                end: WorldPointMm { x: 100.0, y: 0.0 },
+            }],
+        };
+        let len = contour_path_length_mm(&path, 32);
+        assert!(len > 100.0 && len < 140.0);
+        assert_eq!(format_length_display(25.4, DisplayUnit::Inch), "1.000 in");
+        assert_eq!(format_length_display(120.0, DisplayUnit::Cm), "12.00 cm");
     }
 }

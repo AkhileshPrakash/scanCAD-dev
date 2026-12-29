@@ -72,6 +72,56 @@ pub enum ExportDisposition {
     Reviewed,
 }
 
+/// Explicit non-destructive export classification label.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ExportLabel {
+    DraftUncalibrated,
+    DraftUnreviewed,
+    ProductionCandidate,
+}
+
+impl ExportLabel {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ExportLabel::DraftUncalibrated => "DRAFT_UNCALIBRATED",
+            ExportLabel::DraftUnreviewed => "DRAFT_UNREVIEWED",
+            ExportLabel::ProductionCandidate => "PRODUCTION_CANDIDATE",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PieceSide {
+    Unspecified,
+    Left,
+    Right,
+    Pair,
+    SymmetricFull,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum EdgeZone {
+    Generic,
+    Neckline,
+    Shoulder,
+    Armhole,
+    Side,
+    Hem,
+    CenterFront,
+    CenterBack,
+    Cuff,
+}
+
+/// Explicit per-edge seam allowance entry. Never inferred automatically.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SeamAllowanceEdge {
+    pub edge_index: usize,
+    pub zone: EdgeZone,
+    /// `None` means operator has not specified seam allowance on this edge.
+    pub allowance_mm: Option<f64>,
+    pub confirmed: bool,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct SourceImage {
     pub id: String,
@@ -264,15 +314,20 @@ pub struct PatternPiece {
     pub source_id: Option<String>,
     pub transform_id: Option<String>,
     pub name: String,
+    pub style_code: String,
     pub size: String,
     pub quantity: u32,
     pub material: String,
+    pub side: PieceSide,
     pub on_fold: bool,
+    pub fold_edge_index: Option<usize>,
     pub boundary_role: BoundaryRole,
     /// Original contour kept separate from edits so raw capture data is never overwritten.
     pub raw_contour: Vec<WorldPointMm>,
     pub cut_boundary: ContourPath,
     pub sew_boundary: Option<ContourPath>,
+    /// Explicit per-edge seam allowances (empty by default; never auto-added).
+    pub edge_seam_allowances: Vec<SeamAllowanceEdge>,
     pub holes: Vec<ContourPath>,
     pub internal_lines: Vec<InternalLine>,
     pub notches: Vec<Notch>,
@@ -280,6 +335,7 @@ pub struct PatternPiece {
     pub grain_line: Option<GrainLine>,
     pub evidence: EvidenceSource,
     pub provenance_note: String,
+    pub operator_notes: String,
     pub review_state: FeatureStatus,
 }
 
@@ -296,6 +352,7 @@ pub struct ExportReport {
     pub internal_count: usize,
     pub tessellation_chord_mm: f64,
     pub disposition: ExportDisposition,
+    pub export_label: ExportLabel,
     pub warnings: Vec<String>,
 }
 
@@ -304,6 +361,8 @@ pub struct Project {
     pub schema_version: u32,
     pub project_id: String,
     pub title: String,
+    pub style_code: String,
+    pub tags: Vec<String>,
     pub revision: u64,
     pub workflow_state: WorkflowState,
     pub sources: Vec<SourceImage>,
@@ -319,6 +378,8 @@ impl Project {
             schema_version: PROJECT_SCHEMA_VERSION,
             project_id: project_id.into(),
             title: title.into(),
+            style_code: String::new(),
+            tags: Vec::new(),
             revision: 1,
             workflow_state: WorkflowState::Empty,
             sources: Vec::new(),

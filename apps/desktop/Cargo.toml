@@ -13,8 +13,21 @@ path = "src/main.rs"
 
 [features]
 default = []
-gui-eframe = [] # Enable locally once eframe/egui versions are verified in UPSTREAM_LOCK.json
+gui-eframe = ["dep:eframe"]
 
 [dependencies]
+eframe = { version = "=0.38.1", optional = true, default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
 scancad-pattern-core = { path = "../../crates/pattern-core" }
+scancad-project-store = { path = "../../crates/project-store" }
+scancad-capture = { path = "../../crates/capture" }
+scancad-calibration = { path = "../../crates/calibration" }
+scancad-vision = { path = "../../crates/vision" }
+scancad-geometry = { path = "../../crates/geometry" }
+scancad-apparel-dxf = { path = "../../crates/apparel-dxf" }
 scancad-pipeline = { path = "../../crates/pipeline" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+scancad-capture-linux = { path = "../../crates/capture-linux" }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+scancad-capture-windows = { path = "../../crates/capture-windows" }

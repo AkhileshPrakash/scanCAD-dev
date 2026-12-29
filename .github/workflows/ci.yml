@@ -1,12 +1,29 @@
-name: CI — scanCAD by Nexvora
+name: Native Qualification — scanCAD by Nexvora
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "scanCAD-dev"]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version string"
+        required: false
+        default: "0.1.0-alpha.0"
+      run_opencv_probe:
+        description: "Install system OpenCV 4.x + clang and record probe diagnostics"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+
+env:
+  SCANCAD_VERSION: ${{ github.event.inputs.version || '0.1.0-alpha.0' }}
+  RUST_TOOLCHAIN: "1.100.1"
+  EZDXF_VERSION: "1.4.5"
+  CARGO_TERM_COLOR: always
 
 jobs:
   branding:
@@ -14,21 +31,292 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - run: bash scripts/check_branding.sh
+      - name: Verify Nexvora branding
+        run: bash scripts/check_branding.sh
+      - name: Verify packaging and QA script syntax
+        run: |
+          bash -n packaging/linux/build_deb.sh
+          bash -n packaging/linux/build_portable_tarball.sh
+          bash -n scripts/qualify_local.sh
+          bash -n scripts/export_source_bundle.sh
+          python3 -m py_compile qa/dxf/verify_dxf.py
 
-  rust-core:
-    name: Rust Core Build & Test (${{ matrix.os }})
+  rust-qualify-ubuntu:
+    name: Ubuntu Qualification (${{ matrix.os }})
+    needs: branding
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest]
+        os: [ubuntu-22.04, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust toolchain (from rust-toolchain.toml)
+        uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
           components: rustfmt, clippy
-      - run: cargo fmt --all -- --check
-      - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test --workspace
-      - run: cargo build --workspace --release
+      - name: Install GUI & headless display packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libx11-dev libxcb-shape0-dev libxcb-xfixes0-dev \
+            libxkbcommon-dev libgl1-mesa-dev libwayland-dev xvfb
+      - name: Record toolchain and environment
+        run: |
+          mkdir -p dist/evidence-${{ matrix.os }}
+          {
+            echo "os=$(lsb_release -ds || uname -a)"
+            echo "kernel=$(uname -r)"
+            echo "arch=$(uname -m)"
+            rustc -Vv
+            cargo -Vv
+            rustfmt --version
+            cargo clippy --version
+          } | tee dist/evidence-${{ matrix.os }}/env.txt
+      - name: Format check
+        run: cargo fmt --all -- --check
+      - name: Clippy (workspace + gui-eframe)
+        run: |
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo clippy --locked -p scancad-desktop --features gui-eframe --all-targets -- -D warnings
+      - name: Check OpenCV feature-gate boundaries
+        run: |
+          cargo check --locked -p scancad-calibration --features opencv-calib
+          cargo check --locked -p scancad-vision --features opencv-vision
+      - name: Release tests (workspace + gui-eframe + OpenCV gates)
+        run: |
+          cargo test --locked --release --workspace
+          cargo test --locked --release -p scancad-desktop --features gui-eframe
+          cargo test --locked --release -p scancad-calibration --features opencv-calib
+          cargo test --locked --release -p scancad-vision --features opencv-vision
+      - name: Release build (CLI + gui-eframe desktop)
+        run: |
+          cargo build --locked --release -p scancad-cli
+          cargo build --locked --release -p scancad-desktop --features gui-eframe
+          ldd target/release/scancad | tee dist/evidence-${{ matrix.os }}/ldd_scancad.txt
+          ldd target/release/scancad-desktop | tee dist/evidence-${{ matrix.os }}/ldd_desktop.txt
+      - name: Build portable tarball & .deb package
+        run: |
+          bash packaging/linux/build_portable_tarball.sh "${SCANCAD_VERSION}"
+          rm -rf "dist/scanCAD-${SCANCAD_VERSION}-linux-x86_64-portable"
+          bash packaging/linux/build_deb.sh "${SCANCAD_VERSION}"
+          # Guard against AI Studio preview shim leaking into artifacts
+          ! tar -tzf "dist/scanCAD-${SCANCAD_VERSION}-linux-x86_64-portable.tar.gz" | grep -E 'package\.json|preview_status'
+          ! dpkg-deb -c "dist/scancad_${SCANCAD_VERSION}_amd64.deb" | grep -E 'package\.json|preview_status'
+          (cd dist && sha256sum "scanCAD-${SCANCAD_VERSION}-linux-x86_64-portable.tar.gz" "scancad_${SCANCAD_VERSION}_amd64.deb" > "SHA256SUMS-${{ matrix.os }}.txt" && sha256sum -c "SHA256SUMS-${{ matrix.os }}.txt")
+      - name: Clean .deb install, CLI smoke, Xvfb launch smoke & uninstall
+        run: |
+          sudo dpkg -i "dist/scancad_${SCANCAD_VERSION}_amd64.deb"
+          /usr/local/bin/scancad version
+          /usr/local/bin/scancad doctor | tee dist/evidence-${{ matrix.os }}/doctor.txt
+          /usr/local/bin/scancad check-contrast
+          set +e
+          xvfb-run -a -s "-screen 0 1280x800x24" timeout 5 /usr/local/bin/scancad-desktop > dist/evidence-${{ matrix.os }}/desktop_xvfb.log 2>&1
+          GUI_RC=$?
+          set -e
+          echo "xvfb_launch_exit=${GUI_RC} (124=stayed open cleanly for 5s timeout)" | tee -a dist/evidence-${{ matrix.os }}/desktop_xvfb.log
+          sudo dpkg --remove scancad
+          test ! -e /usr/local/bin/scancad
+          test ! -e /usr/local/bin/scancad-desktop
+      - name: Upload Ubuntu artifacts & evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: scancad-qualify-${{ matrix.os }}
+          path: |
+            dist/scanCAD-${{ env.SCANCAD_VERSION }}-linux-x86_64-portable.tar.gz
+            dist/scancad_${{ env.SCANCAD_VERSION }}_amd64.deb
+            dist/SHA256SUMS-${{ matrix.os }}.txt
+            dist/evidence-${{ matrix.os }}/
+
+  dxf-ezdxf-qa:
+    name: Independent ezdxf Validation (AAMA / ASTM / Generic)
+    needs: branding
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: rustfmt, clippy
+      - name: Build CLI release binary
+        run: cargo build --locked --release -p scancad-cli
+      - name: Export AAMA/ASTM/Generic DXF, previews & self-audit
+        run: |
+          mkdir -p dist/dxf-evidence
+          CLI=target/release/scancad
+          for d in aama astm generic; do
+            "$CLI" demo-export "$d" "dist/dxf-evidence/ref_rect_${d}.dxf"
+            "$CLI" audit-dxf "dist/dxf-evidence/ref_rect_${d}.dxf" --dialect "$d" --json > "dist/dxf-evidence/self_audit_${d}.json"
+          done
+          "$CLI" demo-svg dist/dxf-evidence/ref_rect.svg
+          "$CLI" demo-pdf a4 dist/dxf-evidence/ref_rect_tiled_a4.pdf
+          "$CLI" demo-csv dist/dxf-evidence/ref_rect.csv
+          "$CLI" demo-png dist/dxf-evidence/ref_rect.png
+          "$CLI" qc-report json dist/dxf-evidence/qc_report.json
+          "$CLI" digitize-demo dist/dxf-evidence/digitize_demo.json
+      - name: Install isolated ezdxf QA virtualenv & verify DXFs
+        run: |
+          python3 -m venv .venv-qa
+          .venv-qa/bin/pip install --upgrade pip "ezdxf==${EZDXF_VERSION}"
+          for d in aama astm generic; do
+            .venv-qa/bin/python qa/dxf/verify_dxf.py \
+              "dist/dxf-evidence/ref_rect_${d}.dxf" \
+              --dialect "$d" \
+              --expected-pieces 1 \
+              --strict \
+              --json "dist/dxf-evidence/ezdxf_audit_${d}.json"
+          done
+          (cd dist/dxf-evidence && sha256sum * > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - name: Upload DXF & ezdxf evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: scancad-dxf-ezdxf-evidence
+          path: dist/dxf-evidence/
+
+  rust-qualify-windows:
+    name: Windows x64 Qualification (MSVC + Portable ZIP + NSIS)
+    needs: branding
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: rustfmt, clippy
+      - name: Record toolchain and environment
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/evidence-windows | Out-Null
+          @(
+            (Get-CimInstance Win32_OperatingSystem).Caption,
+            "arch=$env:PROCESSOR_ARCHITECTURE",
+            (rustc -Vv | Out-String).Trim(),
+            (cargo -Vv | Out-String).Trim(),
+            (rustfmt --version | Out-String).Trim(),
+            (cargo clippy --version | Out-String).Trim()
+          ) | Set-Content -Path dist/evidence-windows/env.txt -Encoding UTF8
+      - name: Branding & format check
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File scripts/check_branding.ps1
+          cargo fmt --all -- --check
+      - name: Clippy (workspace + gui-eframe)
+        shell: pwsh
+        run: |
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo clippy --locked -p scancad-desktop --features gui-eframe --all-targets -- -D warnings
+      - name: Check OpenCV feature-gate boundaries
+        shell: pwsh
+        run: |
+          cargo check --locked -p scancad-calibration --features opencv-calib
+          cargo check --locked -p scancad-vision --features opencv-vision
+      - name: Release tests (workspace + gui-eframe)
+        shell: pwsh
+        run: |
+          cargo test --locked --release --workspace
+          cargo test --locked --release -p scancad-desktop --features gui-eframe
+      - name: Release build (CLI + gui-eframe desktop)
+        shell: pwsh
+        run: |
+          cargo build --locked --release -p scancad-cli
+          cargo build --locked --release -p scancad-desktop --features gui-eframe
+      - name: Package portable ZIP & verify clean extraction
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File packaging/windows/package_portable.ps1 -Version "$env:SCANCAD_VERSION"
+          $Zip = "dist/scanCAD-$env:SCANCAD_VERSION-windows-x64-portable.zip"
+          $SmokeDir = Join-Path $env:RUNNER_TEMP "scancad-portable-smoke"
+          if (Test-Path $SmokeDir) { Remove-Item -Recurse -Force $SmokeDir }
+          Expand-Archive -Path $Zip -DestinationPath $SmokeDir
+          & (Join-Path $SmokeDir "scancad.exe") version
+          & (Join-Path $SmokeDir "scancad.exe") doctor | Tee-Object -FilePath dist/evidence-windows/doctor_portable.txt
+          & (Join-Path $SmokeDir "scancad.exe") check-contrast
+          $Forbidden = Get-ChildItem -Path $SmokeDir -Recurse -Include "package.json","preview_status.mjs"
+          if ($Forbidden) { throw "Preview shim leaked into Windows ZIP: $Forbidden" }
+      - name: Build NSIS installer & test silent install/uninstall preserving user data
+        shell: pwsh
+        run: |
+          choco install nsis -y --no-progress
+          $Makensis = "C:\Program Files (x86)\NSIS\makensis.exe"
+          & $Makensis "/DVERSION=$env:SCANCAD_VERSION" "/DOUT_DIR=..\..\dist" "packaging\windows\scancad_setup.nsi.template"
+          $Setup = "dist/scanCAD-$env:SCANCAD_VERSION-x64-setup.exe"
+          $InstDir = Join-Path $env:RUNNER_TEMP "scancad-nsis-smoke"
+          $UserProj = Join-Path $env:RUNNER_TEMP "scancad-user-project"
+          New-Item -ItemType Directory -Force -Path $UserProj | Out-Null
+          Set-Content -Path (Join-Path $UserProj "keep_me.txt") -Value "user-pattern"
+          Start-Process -Wait -FilePath $Setup -ArgumentList "/S /D=$InstDir"
+          & (Join-Path $InstDir "scancad.exe") version
+          & (Join-Path $InstDir "scancad.exe") doctor | Tee-Object -FilePath dist/evidence-windows/doctor_nsis.txt
+          Start-Process -Wait -FilePath (Join-Path $InstDir "uninstall.exe") -ArgumentList "/S"
+          Start-Sleep -Seconds 2
+          if (-not (Test-Path (Join-Path $UserProj "keep_me.txt"))) {
+            throw "Uninstall removed external user project directory!"
+          }
+      - name: Generate Windows SHA-256 checksums
+        shell: pwsh
+        run: |
+          $Files = @(
+            "dist/scanCAD-$env:SCANCAD_VERSION-windows-x64-portable.zip",
+            "dist/scanCAD-$env:SCANCAD_VERSION-x64-setup.exe"
+          )
+          $Lines = foreach ($f in $Files) {
+            $h = (Get-FileHash -Path $f -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$h  $(Split-Path -Leaf $f)"
+          }
+          $Lines | Set-Content -Path dist/SHA256SUMS-windows.txt -Encoding ASCII
+          Get-Content dist/SHA256SUMS-windows.txt
+      - name: Upload Windows artifacts & evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: scancad-qualify-windows-x64
+          path: |
+            dist/scanCAD-${{ env.SCANCAD_VERSION }}-windows-x64-portable.zip
+            dist/scanCAD-${{ env.SCANCAD_VERSION }}-x64-setup.exe
+            dist/SHA256SUMS-windows.txt
+            dist/evidence-windows/
+
+  opencv-native-probe:
+    name: OpenCV 4.x Native System Probe (Optional)
+    if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.run_opencv_probe == 'true' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenCV 4.x & Clang dev toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential clang libclang-dev cmake pkg-config libopencv-dev
+      - name: Record OpenCV & Clang versions
+        run: |
+          mkdir -p dist/opencv-probe
+          {
+            echo "os=$(lsb_release -ds)"
+            clang --version | head -n1
+            cmake --version | head -n1
+            echo "opencv4=$(pkg-config --modversion opencv4)"
+            echo "opencv_crate_candidate=0.102.0 (MIT, twistedfall/opencv-rust — NOT yet wired in Cargo.toml)"
+          } | tee dist/opencv-probe/probe.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scancad-opencv-native-probe
+          path: dist/opencv-probe/
+
+  source-bundle:
+    name: Reproducible Source Export
+    needs: branding
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build deterministic source tarball and checksums
+        run: |
+          bash scripts/export_source_bundle.sh "${SCANCAD_VERSION}"
+          (cd dist && sha256sum -c "scanCAD-${SCANCAD_VERSION}-source.tar.gz.sha256")
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scancad-source-export
+          path: |
+            dist/scanCAD-${{ env.SCANCAD_VERSION }}-source.tar.gz
+            dist/scanCAD-${{ env.SCANCAD_VERSION }}-source.tar.gz.sha256
+            dist/SOURCE_MANIFEST.sha256
