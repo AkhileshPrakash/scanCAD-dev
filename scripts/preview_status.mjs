@@ -50,23 +50,57 @@ function readDocSafe(name) {
 }
 
 const ALLOWED_DOWNLOADS = [
-  { name: 'scanCAD-Complete-Source.zip', label: 'Complete Reproducible Source Archive (.zip — hardened Stage 18–22 + PROJECT_HANDOVER)', mime: 'application/zip' },
-  { name: 'scanCAD-Complete-Source.zip.sha256', label: 'Complete Source Archive SHA-256', mime: 'text/plain; charset=utf-8' },
-  { name: 'scanCAD-Source-Recovery.tar.gz', label: 'Source Recovery Archive (.tar.gz — verified snapshot)', mime: 'application/gzip' },
-  { name: 'scanCAD-Source-Recovery.tar.gz.sha256', label: 'Source Recovery Archive SHA-256', mime: 'text/plain; charset=utf-8' },
-  { name: 'scanCAD-Windows-x64-Setup.exe', label: 'Windows 10/11 x64 Installer (.exe — NSIS cross-built; native Windows runtime NOT VERIFIED)', mime: 'application/vnd.microsoft.portable-executable' },
-  { name: 'scanCAD-Windows-x64-Portable.zip', label: 'Windows 10/11 x64 Portable Archive (.zip — PE32+ UCRT EXEs, docs, samples, SHA256SUMS)', mime: 'application/zip' },
-  { name: 'scanCAD-Ubuntu-amd64.deb', label: 'Ubuntu 22.04/24.04 x86_64 Installer (.deb — GUI + CLI + runtime docs)', mime: 'application/vnd.debian.binary-package' },
-  { name: 'scanCAD-Ubuntu-x86_64-Portable.tar.gz', label: 'Ubuntu x86_64 Portable Archive (.tar.gz — GUI + CLI + docs)', mime: 'application/gzip' },
-  { name: 'scanCAD-Optitex-Acceptance-Pack.zip', label: 'Optitex PDS 25 Acceptance Pack (.zip — AAMA/ASTM/Generic DXF + reference dims + checklists)', mime: 'application/zip' },
-  { name: 'scanCAD-Local-Testing-Kit.zip', label: 'Local Testing Kit (.zip — Codex/Antigravity prompts + verification checklists)', mime: 'application/zip' },
-  { name: 'scanCAD-PROJECT-HANDOVER.zip', label: 'Project Handover Archive (.zip — updated PROJECT_HANDOVER + inventory)', mime: 'application/zip' },
-  { name: 'scanCAD-Complete-Release-Bundle.zip', label: 'Final Complete Release Bundle (.zip — 01-Windows..11-Native-Build-Kit)', mime: 'application/zip' },
-  { name: 'RELEASE_MANIFEST.json', label: 'Verified Release Manifest (RELEASE_MANIFEST.json)', mime: 'application/json; charset=utf-8' },
-  { name: 'SHA256SUMS.txt', label: 'SHA-256 Checksums (SHA256SUMS.txt)', mime: 'text/plain; charset=utf-8' },
-  { name: 'BUILD_REPORT.md', label: 'Build Report (BUILD_REPORT.md)', mime: 'text/markdown; charset=utf-8' },
-  { name: 'FINAL_QA_REPORT.md', label: 'Final QA Report (FINAL_QA_REPORT.md)', mime: 'text/markdown; charset=utf-8' },
-  { name: 'KNOWN_LIMITATIONS.md', label: 'Known Limitations (KNOWN_LIMITATIONS.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'scanCAD-Final-Audited-Source.zip', label: 'FINAL Audited Source Archive (.zip — Desktop + Android + JNI + Rust crates + all red-team fixes & regression tests)', mime: 'application/zip' },
+  { name: 'scanCAD-Final-Audited-Source.zip.sha256', label: 'FINAL Audited Source SHA-256', mime: 'text/plain; charset=utf-8' },
+  { name: 'scanCAD-Red-Team-Security-Lab.zip', label: 'Red-Team Security Lab (.zip — executable security harness, fuzzers, red_team_penetration.rs, security reports)', mime: 'application/zip' },
+  { name: 'scanCAD-Complete-Automated-Test-Suite.zip', label: 'Complete Automated Test Suite (.zip — Rust, Android, red-team, fuzz, stress, metrology, DXF tests)', mime: 'application/zip' },
+  { name: 'scanCAD-Cross-Platform-Testing-Kit.zip', label: 'Cross-Platform Testing Kit (.zip — Ubuntu X11/Wayland, Windows 10/11, Android API 28+/ARM64/ARMv7 scripts & matrix)', mime: 'application/zip' },
+  { name: 'scanCAD-Final-QA-Handover.zip', label: 'Final QA Handover Bundle (.zip — all 13 reports + prompts + bug tracker + release gate + PROJECT_HANDOVER)', mime: 'application/zip' },
+  { name: 'RED_TEAM_REPORT.md', label: 'Red-Team Summary Report (RED_TEAM_REPORT.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'PENETRATION_TEST_RESULTS.json', label: 'Penetration Test Results (PENETRATION_TEST_RESULTS.json)', mime: 'application/json; charset=utf-8' },
+  { name: 'SOURCE_AUDIT_COVERAGE.json', label: 'File & Function Audit Coverage (SOURCE_AUDIT_COVERAGE.json)', mime: 'application/json; charset=utf-8' },
+  { name: 'FUZZ_TEST_REPORT.md', label: 'Fuzz Test Report (FUZZ_TEST_REPORT.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'BUG_HUNT_REPORT.md', label: 'Bug Hunt Report (BUG_HUNT_REPORT.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'BUG_TRACKER.csv', label: 'Master Bug Tracker CSV (BUG_TRACKER.csv)', mime: 'text/csv; charset=utf-8' },
+  { name: 'CAMERA_SIMULATION_RESULTS.json', label: 'Camera Simulation Results (CAMERA_SIMULATION_RESULTS.json)', mime: 'application/json; charset=utf-8' },
+  { name: 'GARMENT_MEASUREMENT_ACCURACY.csv', label: 'Garment Measurement Accuracy CSV (GARMENT_MEASUREMENT_ACCURACY.csv)', mime: 'text/csv; charset=utf-8' },
+  { name: 'OPTITEX_INTEROPERABILITY_REPORT.md', label: 'Optitex Interoperability & DXF Audit (OPTITEX_INTEROPERABILITY_REPORT.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'CROSS_PLATFORM_TEST_MATRIX.md', label: 'Cross-Platform Test Matrix (CROSS_PLATFORM_TEST_MATRIX.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'STRESS_TEST_REPORT.md', label: 'Stress & Reliability Report (STRESS_TEST_REPORT.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'REGRESSION_TEST_RESULTS.json', label: 'Regression Test Results (REGRESSION_TEST_RESULTS.json)', mime: 'application/json; charset=utf-8' },
+  { name: 'FINAL_RELEASE_GATE_REPORT.md', label: 'Final Release Gate Report (FINAL_RELEASE_GATE_REPORT.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'scanCAD-v0.2.0-Final-Source.zip', label: 'v0.2.0-alpha.0 FINAL Complete Source Archive (.zip — prior milestone)', mime: 'application/zip' },
+  { name: 'scanCAD-v0.2.0-Final-Source.zip.sha256', label: 'v0.2.0 FINAL Source SHA-256', mime: 'text/plain; charset=utf-8' },
+  { name: 'FINAL_BLOCKER_REMEDIATION_REPORT.md', label: 'Final Blocker Remediation Report (BUG-AND-003, 004, 011, 012 + API 28 + Git change inventory)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'scanCAD-v0.2.0-Complete-Source.zip', label: 'v0.2.0-alpha.0 Complete Source Archive (.zip — Desktop + Android Companion + Rust crates + CI + QA)', mime: 'application/zip' },
+  { name: 'scanCAD-v0.2.0-Complete-Source.zip.sha256', label: 'v0.2.0 Complete Source SHA-256', mime: 'text/plain; charset=utf-8' },
+  { name: 'scanCAD-Complete-Project-Handover-v0.2.0.zip', label: 'Complete Project Handover Pack v0.2.0 (.zip — PROJECT_HANDOVER + prompts + CI + all QA reports)', mime: 'application/zip' },
+  { name: 'scanCAD-Android-Complete-Bundle.zip', label: 'scanCAD Capture Android Bundle (.zip — Kotlin/Compose/CameraX + JNI + CI + QA docs; APK NOT built in sandbox)', mime: 'application/zip' },
+  { name: 'scanCAD-Android-Complete-Bundle.zip.sha256', label: 'Android Bundle SHA-256', mime: 'text/plain; charset=utf-8' },
+  { name: 'scanCAD-Native-Build-Kit-v0.2.0.zip', label: 'Resumable Native Build Kit v0.2.0 (.zip — build_all_v020.sh + Ubuntu/Windows packaging + CI + prompts)', mime: 'application/zip' },
+  { name: 'scanCAD-Independent-QA-Suite.zip', label: 'Independent QA Suite (.zip — security_hardening.rs + independent_garment_metrology.rs + desktop_mobile_e2e.rs + reports)', mime: 'application/zip' },
+  { name: 'scanCAD-Camera-Simulation-Lab.zip', label: 'Camera Simulation Lab (.zip — 12-profile deterministic simulator + docs)', mime: 'application/zip' },
+  { name: 'scanCAD-Garment-Measurement-Lab.zip', label: 'Garment Measurement Lab (.zip — geometry crate + independent metrology + lab docs)', mime: 'application/zip' },
+  { name: 'scanCAD-Optitex-Acceptance-Pack.zip', label: 'Optitex PDS 25 Acceptance Pack (.zip — synthetic fixtures + worksheet + format matrix; import NOT_RUN)', mime: 'application/zip' },
+  { name: 'scanCAD-Android-Local-Testing-Kit.zip', label: 'Android Local Testing Kit (.zip — Galaxy M20 checklist + prompts + scripts)', mime: 'application/zip' },
+  { name: 'scanCAD-Android-Local-Testing-Kit.zip.sha256', label: 'Android Testing Kit SHA-256', mime: 'text/plain; charset=utf-8' },
+  { name: 'SOURCE_AUDIT_REPORT.md', label: 'Independent Source Audit Report (SOURCE_AUDIT_REPORT.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'REQUIREMENTS_TRACEABILITY_MATRIX.md', label: 'Requirements Traceability Matrix (REQUIREMENTS_TRACEABILITY_MATRIX.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'OPTITEX_PDS25_FORMAT_MATRIX.md', label: 'Optitex PDS 25 Format Compatibility Matrix (OPTITEX_PDS25_FORMAT_MATRIX.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'CODEX_COMPLETE_NATIVE_BUILD_PROMPT.md', label: 'Codex Complete Native Build Prompt (CODEX_COMPLETE_NATIVE_BUILD_PROMPT.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'ANTIGRAVITY_INDEPENDENT_QA_PROMPT.md', label: 'Antigravity Independent QA Prompt (ANTIGRAVITY_INDEPENDENT_QA_PROMPT.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'scanCAD-Android-QA-Report.md', label: 'Android QA Report (scanCAD-Android-QA-Report.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'scanCAD-Android-Test-Results.json', label: 'Android Test Results (scanCAD-Android-Test-Results.json)', mime: 'application/json; charset=utf-8' },
+  { name: 'scanCAD-Android-Compatibility-Matrix.md', label: 'Android Compatibility Matrix (scanCAD-Android-Compatibility-Matrix.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'scanCAD-Mobile-Transfer-Protocol.md', label: 'Transfer Protocol Spec (scanCAD-Mobile-Transfer-Protocol.md)', mime: 'text/markdown; charset=utf-8' },
+  { name: 'scanCAD-Android-Bug-Tracker.csv', label: 'Bug Tracker CSV (scanCAD-Android-Bug-Tracker.csv)', mime: 'text/csv; charset=utf-8' },
+  { name: 'SHA256SUMS.txt', label: 'Master SHA-256 Checksums (SHA256SUMS.txt)', mime: 'text/plain; charset=utf-8' },
+  { name: 'scanCAD-Complete-Source.zip', label: 'v0.1.0 Baseline Source Archive (.zip — rebuild locally if cleared by sandbox reset)', mime: 'application/zip' },
+  { name: 'scanCAD-Windows-x64-Setup.exe', label: 'v0.1.0 Windows x64 Installer (.exe — rebuild locally via build_all_v020.sh)', mime: 'application/vnd.microsoft.portable-executable' },
+  { name: 'scanCAD-Windows-x64-Portable.zip', label: 'v0.1.0 Windows x64 Portable Archive (.zip — rebuild locally via build_all_v020.sh)', mime: 'application/zip' },
+  { name: 'scanCAD-Ubuntu-amd64.deb', label: 'v0.1.0 Ubuntu x86_64 Installer (.deb — rebuild locally via build_all_v020.sh)', mime: 'application/vnd.debian.binary-package' },
+  { name: 'scanCAD-Ubuntu-x86_64-Portable.tar.gz', label: 'v0.1.0 Ubuntu x86_64 Portable Archive (.tar.gz — rebuild locally via build_all_v020.sh)', mime: 'application/gzip' },
+  { name: 'scanCAD-Complete-Release-Bundle.zip', label: 'v0.1.0 Complete Release Bundle (.zip — rebuild locally via build_all_v020.sh)', mime: 'application/zip' },
 ];
 
 const DIST_DIR = path.join(ROOT, 'dist');
@@ -196,7 +230,19 @@ const server = http.createServer((req, res) => {
     return;
   }
   if (url.pathname.startsWith('/download/')) {
-    const requested = decodeURIComponent(url.pathname.slice('/download/'.length));
+    let requested;
+    try {
+      requested = decodeURIComponent(url.pathname.slice('/download/'.length));
+    } catch {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Bad Request');
+      return;
+    }
+    if (requested.includes('..') || requested.includes('/') || requested.includes('\\') || requested.includes('\0')) {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Bad Request');
+      return;
+    }
     const entry = ALLOWED_DOWNLOADS.find((d) => d.name === requested);
     if (!entry) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -227,6 +273,11 @@ const server = http.createServer((req, res) => {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Artifact unavailable');
     }
+    return;
+  }
+  if (url.pathname !== '/') {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not found');
     return;
   }
   const doc = url.searchParams.get('doc') || 'STATUS.md';

@@ -1882,6 +1882,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
+name = "scancad-android-bridge"
+version = "0.1.0-alpha.0"
+dependencies = [
+ "scancad-camera-quality",
+ "scancad-mobile-core",
+ "scancad-transfer-protocol",
+]
+
+[[package]]
 name = "scancad-apparel-dxf"
 version = "0.1.0-alpha.0"
 dependencies = [
@@ -1894,6 +1903,14 @@ name = "scancad-calibration"
 version = "0.1.0-alpha.0"
 dependencies = [
  "scancad-pattern-core",
+]
+
+[[package]]
+name = "scancad-camera-quality"
+version = "0.1.0-alpha.0"
+dependencies = [
+ "scancad-calibration",
+ "scancad-vision",
 ]
 
 [[package]]
@@ -1951,6 +1968,7 @@ dependencies = [
  "scancad-pattern-core",
  "scancad-pipeline",
  "scancad-project-store",
+ "scancad-transfer-protocol",
  "scancad-vision",
 ]
 
@@ -1959,6 +1977,17 @@ name = "scancad-geometry"
 version = "0.1.0-alpha.0"
 dependencies = [
  "scancad-pattern-core",
+]
+
+[[package]]
+name = "scancad-mobile-core"
+version = "0.1.0-alpha.0"
+dependencies = [
+ "scancad-calibration",
+ "scancad-camera-quality",
+ "scancad-capture",
+ "scancad-project-store",
+ "scancad-transfer-protocol",
 ]
 
 [[package]]
@@ -1984,6 +2013,14 @@ name = "scancad-project-store"
 version = "0.1.0-alpha.0"
 dependencies = [
  "scancad-pattern-core",
+]
+
+[[package]]
+name = "scancad-transfer-protocol"
+version = "0.1.0-alpha.0"
+dependencies = [
+ "scancad-capture",
+ "scancad-project-store",
 ]
 
 [[package]]

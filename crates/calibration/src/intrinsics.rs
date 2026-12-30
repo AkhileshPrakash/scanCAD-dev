@@ -32,6 +32,15 @@ impl IntrinsicLensModel {
 
     /// Applies forward distortion to a normalized camera coordinate `(xn, yn)`.
     pub fn distort_pixel(&self, pt: PixelPoint) -> PixelPoint {
+        if !pt.x.is_finite()
+            || !pt.y.is_finite()
+            || !self.fx.is_finite()
+            || !self.fy.is_finite()
+            || self.fx.abs() < 1e-9
+            || self.fy.abs() < 1e-9
+        {
+            return pt;
+        }
         let x = (pt.x - self.cx) / self.fx;
         let y = (pt.y - self.cy) / self.fy;
         let r2 = x * x + y * y;
@@ -46,28 +55,56 @@ impl IntrinsicLensModel {
         }
     }
 
-    /// Fixed-point iterative undistortion (`distorted px -> ideal pinhole px`).
+    /// Damped iterative undistortion (`distorted px -> ideal pinhole px`).
+    /// Safe for strong wide-angle barrel distortion (`k1 <= -0.18`) and invalid focal lengths.
     pub fn undistort_pixel(&self, distorted: PixelPoint, iterations: usize) -> PixelPoint {
+        if !distorted.x.is_finite()
+            || !distorted.y.is_finite()
+            || !self.fx.is_finite()
+            || !self.fy.is_finite()
+            || self.fx.abs() < 1e-9
+            || self.fy.abs() < 1e-9
+        {
+            return distorted;
+        }
         let xd = (distorted.x - self.cx) / self.fx;
         let yd = (distorted.y - self.cy) / self.fy;
         let mut x = xd;
         let mut y = yd;
-        for _ in 0..iterations.clamp(1, 20) {
+        for _ in 0..iterations.clamp(1, 30) {
             let r2 = x * x + y * y;
             let r4 = r2 * r2;
             let r6 = r4 * r2;
             let radial = 1.0 + self.k1 * r2 + self.k2 * r4 + self.k3 * r6;
-            if radial.abs() < 1e-6 {
+            if !radial.is_finite() || radial < 0.1 {
                 break;
             }
             let dx = 2.0 * self.p1 * x * y + self.p2 * (r2 + 2.0 * x * x);
             let dy = self.p1 * (r2 + 2.0 * y * y) + 2.0 * self.p2 * x * y;
-            x = (xd - dx) / radial;
-            y = (yd - dy) / radial;
+            let nx = (xd - dx) / radial;
+            let ny = (yd - dy) / radial;
+            if !nx.is_finite() || !ny.is_finite() {
+                break;
+            }
+            // Damped step prevents oscillation on steep wide-angle barrel distortion near corners.
+            let step_x = nx - x;
+            let step_y = ny - y;
+            let err = step_x.hypot(step_y);
+            if err < 1e-9 {
+                x = nx;
+                y = ny;
+                break;
+            }
+            let damp = if err > 0.25 { 0.5 } else { 1.0 };
+            x += damp * step_x;
+            y += damp * step_y;
         }
-        PixelPoint {
-            x: self.fx * x + self.cx,
-            y: self.fy * y + self.cy,
+        let out_x = self.fx * x + self.cx;
+        let out_y = self.fy * y + self.cy;
+        if out_x.is_finite() && out_y.is_finite() {
+            PixelPoint { x: out_x, y: out_y }
+        } else {
+            distorted
         }
     }
 }

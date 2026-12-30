@@ -18,6 +18,28 @@ fn polygon_area_abs(pts: &[(f64, f64)]) -> f64 {
     (sum * 0.5).abs()
 }
 
+fn is_strictly_convex_quad(pts: &[(f64, f64)]) -> bool {
+    if pts.len() != 4 {
+        return false;
+    }
+    let mut sign = 0.0f64;
+    for i in 0..4 {
+        let a = pts[i];
+        let b = pts[(i + 1) % 4];
+        let c = pts[(i + 2) % 4];
+        let cross = (b.0 - a.0) * (c.1 - b.1) - (b.1 - a.1) * (c.0 - b.0);
+        if !cross.is_finite() || cross.abs() < 1e-6 {
+            return false;
+        }
+        if sign == 0.0 {
+            sign = cross.signum();
+        } else if cross.signum() != sign {
+            return false;
+        }
+    }
+    true
+}
+
 fn solve_linear_system<const N: usize>(mut a: [[f64; N]; N], mut b: [f64; N]) -> Option<[f64; N]> {
     for col in 0..N {
         let mut pivot_row = col;
@@ -132,6 +154,11 @@ pub fn solve_planar_homography(
 
     if px_area < 100.0 || w_area < 1.0 {
         return rejected("Degenerate or collinear correspondence quad.".to_string());
+    }
+    if !is_strictly_convex_quad(&px_pts) || !is_strictly_convex_quad(&w_pts) {
+        return rejected(
+            "Non-convex or self-intersecting (bowtie) correspondence quad rejected.".to_string(),
+        );
     }
 
     let mut mat = [[0.0; 8]; 8];

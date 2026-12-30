@@ -1,0 +1,272 @@
+name: scanCAD Capture Android CI
+
+on:
+  push:
+    branches:
+      - main
+      - feature/android-capture
+      - "release/**"
+    paths:
+      - "apps/android/**"
+      - "crates/camera-quality/**"
+      - "crates/mobile-core/**"
+      - "crates/transfer-protocol/**"
+      - "crates/geometry/**"
+      - "crates/calibration/**"
+      - ".github/workflows/android-ci.yml"
+  pull_request:
+    paths:
+      - "apps/android/**"
+      - "crates/camera-quality/**"
+      - "crates/mobile-core/**"
+      - "crates/transfer-protocol/**"
+      - "crates/geometry/**"
+      - "crates/calibration/**"
+      - ".github/workflows/android-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scancad-android-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUST_VERSION: "1.82.0"
+  NDK_VERSION: "27.1.12297006"
+  ANDROID_API_LEVEL: "26"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust-shared-crates:
+    name: Rust Shared Crates & Security Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install pinned Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry & build
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: rust-shared-android-qa
+
+      - name: Verify formatting (shared crates)
+        run: |
+          cargo fmt --check -p scancad-camera-quality -p scancad-mobile-core -p scancad-transfer-protocol -p scancad-geometry -p scancad-android-bridge
+
+      - name: Run Clippy on shared crates
+        run: |
+          cargo clippy -j2 --all-targets \
+            -p scancad-camera-quality \
+            -p scancad-mobile-core \
+            -p scancad-transfer-protocol \
+            -p scancad-geometry \
+            -p scancad-android-bridge \
+            -- -D warnings
+
+      - name: Run unit, E2E, security hardening, and garment metrology tests
+        run: |
+          cargo test -j2 -p scancad-camera-quality
+          cargo test -j2 -p scancad-mobile-core
+          cargo test -j2 -p scancad-transfer-protocol
+          cargo test -j2 -p scancad-geometry --test independent_garment_metrology
+          cargo check -j2 -p scancad-android-bridge --features android-jni
+
+  android-rust-jni:
+    name: Rust JNI ABI Build (arm64-v8a / armeabi-v7a / x86_64)
+    runs-on: ubuntu-24.04
+    needs: rust-shared-crates
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust & Android targets
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Install Android NDK
+        uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r27b
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Cache Cargo registry & NDK build
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: rust-ndk-android-jni
+
+      - name: Build libscancad_android_bridge.so for all 3 ABIs
+        env:
+          ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
+        run: |
+          mkdir -p apps/android/app/src/main/jniLibs
+          cargo ndk \
+            -t arm64-v8a \
+            -t armeabi-v7a \
+            -t x86_64 \
+            -o apps/android/app/src/main/jniLibs \
+            --platform "${ANDROID_API_LEVEL}" \
+            build --release --locked \
+            -p scancad-android-bridge --features android-jni
+
+      - name: Verify produced shared libraries
+        run: |
+          find apps/android/app/src/main/jniLibs -name "libscancad_android_bridge.so" -exec ls -lh {} +
+          find apps/android/app/src/main/jniLibs -name "libscancad_android_bridge.so" -exec file {} +
+          sha256sum apps/android/app/src/main/jniLibs/*/libscancad_android_bridge.so > jni_libs.sha256
+          cat jni_libs.sha256
+
+      - name: Upload JNI libraries artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: scancad-android-jni-libs
+          path: |
+            apps/android/app/src/main/jniLibs
+            jni_libs.sha256
+          retention-days: 14
+
+  android-apk-and-jvm-tests:
+    name: Android APK Build & JVM Unit Tests
+    runs-on: ubuntu-24.04
+    needs: android-rust-jni
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download JNI libraries
+        uses: actions/download-artifact@v4
+        with:
+          name: scancad-android-jni-libs
+          path: .
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Generate Gradle wrapper if missing
+        working-directory: apps/android
+        run: |
+          if [ ! -f ./gradlew ]; then
+            gradle wrapper --gradle-version 8.9
+          fi
+          chmod +x ./gradlew
+
+      - name: Run Android JVM unit tests
+        working-directory: apps/android
+        run: ./gradlew testDebugUnitTest --no-daemon
+
+      - name: Build Debug & Release APKs (unsigned release)
+        working-directory: apps/android
+        run: |
+          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Compute APK checksums
+        run: |
+          mkdir -p out-apks
+          cp apps/android/app/build/outputs/apk/debug/*.apk out-apks/ || true
+          cp apps/android/app/build/outputs/apk/release/*.apk out-apks/ || true
+          ls -lh out-apks/
+          (cd out-apks && sha256sum *.apk > SHA256SUMS-APK.txt)
+          cat out-apks/SHA256SUMS-APK.txt
+
+      - name: Upload APK and test report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: scancad-capture-android-apks
+          path: |
+            out-apks/
+            apps/android/app/build/reports/tests/
+          retention-days: 14
+
+  android-emulator-tests:
+    name: Android Emulator Matrix (API ${{ matrix.api-level }})
+    runs-on: ubuntu-22.04
+    needs: android-apk-and-jvm-tests
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api-level: [28, 34]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download JNI libraries
+        uses: actions/download-artifact@v4
+        with:
+          name: scancad-android-jni-libs
+          path: .
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Enable KVM group permissions
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules || true
+          sudo udevadm trigger --name-match=kvm || true
+
+      - name: Run instrumentation tests on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: google_apis
+          arch: x86_64
+          profile: Nexus 5X
+          force-avd-creation: true
+          working-directory: apps/android
+          script: |
+            if [ ! -f ./gradlew ]; then gradle wrapper --gradle-version 8.9; fi
+            chmod +x ./gradlew
+            ./gradlew connectedDebugAndroidTest --no-daemon
+
+  verify-release-checksums:
+    name: Verify Checksums & Summary
+    runs-on: ubuntu-24.04
+    needs: [android-apk-and-jvm-tests]
+    timeout-minutes: 10
+    steps:
+      - name: Download APK artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: scancad-capture-android-apks
+          path: out-apks
+
+      - name: Verify SHA-256 checksums
+        run: |
+          if [ -d out-apks/out-apks ]; then
+            cd out-apks/out-apks
+          else
+            cd out-apks
+          fi
+          sha256sum -c SHA256SUMS-APK.txt

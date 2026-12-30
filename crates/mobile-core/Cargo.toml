@@ -1,0 +1,15 @@
+[package]
+name = "scancad-mobile-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Shared offline capture project model, storage store, transfer queue, and JSON bridge helpers for scanCAD Capture"
+
+[dependencies]
+scancad-calibration = { path = "../calibration" }
+scancad-camera-quality = { path = "../camera-quality" }
+scancad-capture = { path = "../capture" }
+scancad-project-store = { path = "../project-store" }
+scancad-transfer-protocol = { path = "../transfer-protocol" }

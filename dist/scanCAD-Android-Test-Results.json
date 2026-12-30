@@ -1,0 +1,86 @@
+{
+  "milestone": "0.2.0-alpha.0",
+  "desktop_baseline_version": "0.1.0-alpha.0",
+  "brand": "scanCAD Capture by Nexvora",
+  "date": "2026-12-29",
+  "environment": "AI Studio Linux sandbox (container restarted; rustc/cargo/java/gradle/android-sdk absent)",
+  "inventory": {
+    "total_tracked_like_files": 302,
+    "total_lines": 49502,
+    "core_source_subset_prior_to_qa_additions": {
+      "files": 180,
+      "lines": 40128
+    }
+  },
+  "preview_shim": {
+    "bun_install": "PASS (5.00ms, exit 0)",
+    "node_check": "PASS (exit 0)"
+  },
+  "rust_workspace_pre_reset": {
+    "command": "cargo test -j2 --workspace",
+    "passed": 145,
+    "failed": 0,
+    "ignored": 0,
+    "note": "Ran BEFORE container reset and BEFORE Phase 2-7 edits. Must be re-run on native host.",
+    "suites": {
+      "scancad-android-bridge": 1,
+      "scancad-apparel-dxf": 13,
+      "scancad-calibration": 17,
+      "scancad-camera-quality": 4,
+      "scancad-capture": 19,
+      "scancad-capture-linux": 4,
+      "scancad-capture-windows": 2,
+      "scancad-cli": 3,
+      "scancad-desktop": 11,
+      "scancad-geometry": 14,
+      "scancad-mobile-core": 2,
+      "scancad-pattern-core": 10,
+      "scancad-pipeline": 8,
+      "scancad-project-store": 12,
+      "scancad-transfer-protocol": 12,
+      "scancad-vision": 13
+    },
+    "android_jni_feature_check": "PASS"
+  },
+  "post_reset_added_or_modified_unexecuted": [
+    "crates/transfer-protocol/src/receiver.rs (BUG-SEC-005, 006, 007, 008, BUG-AND-002)",
+    "crates/transfer-protocol/src/package.rs (BUG-AND-001)",
+    "crates/transfer-protocol/tests/security_hardening.rs",
+    "crates/geometry/tests/independent_garment_metrology.rs",
+    "crates/camera-quality/src/simulator.rs (12 profiles + lists_all_12_camera_profiles)",
+    "apps/android/.../network/TransferClient.kt (fail-closed TLSv1.3 SHA-256 pinning)",
+    "apps/android/.../rust/ScanCadNative.kt (BUG-AND-008 overflow guard)",
+    "apps/android/.../storage/OfflineProjectStore.kt (BUG-AND-009 atomic rename)",
+    "apps/android/.../ui/{screens/LibraryAndInfoScreens.kt,navigation/CaptureNav.kt} (BUG-AND-010 16 reachable screens)",
+    ".github/workflows/android-ci.yml",
+    "packaging/native_build_kit/build_all_v020.sh"
+  ],
+  "post_restart_toolchain": {
+    "node_present": true,
+    "bun_present": true,
+    "python3_present": true,
+    "rustc_present": false,
+    "cargo_present": false,
+    "android_sdk_present": false,
+    "android_ndk_present": false,
+    "java_present": false,
+    "gradle_present": false,
+    "adb_present": false,
+    "zip_cli_present": false,
+    "clang_present": false
+  },
+  "open_engineering_items": [
+    "BUG-AND-003: PairingManager.kt Keystore AES-GCM persistence",
+    "BUG-AND-004: Desktop LocalReceiver native rustls/OS TLS terminator",
+    "BUG-AND-011: TransferWorker.kt and PairingScreen coroutine/Keystore wiring"
+  ],
+  "blocked_or_not_run": {
+    "desktop_gui_eframe_clippy_and_test": "BLOCKED_BY_ENVIRONMENT (Wayland RPC timeout)",
+    "android_apk_build": "NOT_BUILT (Android SDK/NDK/Gradle unavailable)",
+    "android_emulator_tests": "NOT_RUN",
+    "physical_samsung_galaxy_m20": "NOT_RUN",
+    "native_windows_runtime": "NOT_RUN",
+    "optitex_pds_25_import": "NOT_RUN (format taxonomy researched only)",
+    "git_branch_feature_android_capture": "NOT_CREATED (.git absent on disk)"
+  }
+}

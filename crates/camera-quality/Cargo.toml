@@ -1,0 +1,12 @@
+[package]
+name = "scancad-camera-quality"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Lightweight garment-pattern capture guidance, quality checks, and deterministic camera simulator shared by Android and Desktop"
+
+[dependencies]
+scancad-calibration = { path = "../calibration" }
+scancad-vision = { path = "../vision" }

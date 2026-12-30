@@ -1,0 +1,21 @@
+[package]
+name = "scancad-android-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Isolated pure-Rust bridge and feature-gated C-ABI adapter for scanCAD Capture on Android"
+
+[lib]
+name = "scancad_android_bridge"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+android-jni = []
+
+[dependencies]
+scancad-camera-quality = { path = "../../../crates/camera-quality" }
+scancad-mobile-core = { path = "../../../crates/mobile-core" }
+scancad-transfer-protocol = { path = "../../../crates/transfer-protocol" }

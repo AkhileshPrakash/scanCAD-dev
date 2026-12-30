@@ -63,6 +63,7 @@ pub mod gui {
     use crate::canvas::CanvasViewport;
     use crate::export::{ExportDialogState, ExportPdfChoice};
     use crate::grading::{unit_suffix, GradingWorkspaceState};
+    use crate::mobile_receiver::MobileReceiverState;
     use crate::properties::PropertiesPanelState;
     use crate::workspace::{GuidedStep, ScreenView, WorkspaceState};
 
@@ -159,6 +160,9 @@ pub mod gui {
 
         // Stage 21: Explicit Garment Size Grading Workspace state
         pub grading: GradingWorkspaceState,
+
+        // Android Companion (0.2.0-alpha.0): Opt-in local receiver & offline package import
+        pub mobile_receiver: MobileReceiverState,
     }
 
     impl Default for ScanCadApp {
@@ -228,6 +232,7 @@ pub mod gui {
                 drift_tolerance_mm: "1.0".to_string(),
                 drift_result_text: String::new(),
                 grading: GradingWorkspaceState::default(),
+                mobile_receiver: MobileReceiverState::default(),
             }
         }
     }
@@ -335,6 +340,7 @@ pub mod gui {
                         (ScreenView::ExportQcGate, "Export"),
                         (ScreenView::RecoveryDiagnostics, "Recovery"),
                         (ScreenView::SettingsShortcuts, "Settings"),
+                        (ScreenView::MobileCapture, "Mobile Capture"),
                         (ScreenView::About, "About"),
                     ];
                     for (screen, label) in nav {
@@ -895,6 +901,7 @@ pub mod gui {
                 ScreenView::ExportQcGate => self.render_export(ui),
                 ScreenView::RecoveryDiagnostics => self.render_recovery(ui),
                 ScreenView::SettingsShortcuts => self.render_settings(ui),
+                ScreenView::MobileCapture => self.render_mobile_capture(ui),
                 ScreenView::About => self.render_about(ui),
             }
         }
@@ -3748,6 +3755,154 @@ pub mod gui {
             ui.label("  Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y — Undo / Redo");
         }
 
+        fn render_mobile_capture(&mut self, ui: &mut egui::Ui) {
+            ui.heading("scanCAD Capture — Android Companion Receiver");
+            ui.label("Local-LAN pairing & offline .scancadcap.zip package import. Receiver is disabled by default.");
+            ui.add_space(6.0);
+
+            egui::ScrollArea::vertical().show(ui, |ui| {
+                ui.group(|ui| {
+                    ui.strong("1. Local Receiver Controls");
+                    ui.horizontal(|ui| {
+                        ui.label("Bind address:");
+                        ui.text_edit_singleline(&mut self.mobile_receiver.bind_addr_input);
+                        ui.label("Desktop name:");
+                        ui.text_edit_singleline(&mut self.mobile_receiver.desktop_name_input);
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label("Inbox folder:");
+                        ui.text_edit_singleline(&mut self.mobile_receiver.inbox_dir_input);
+                    });
+                    ui.horizontal(|ui| {
+                        if !self.mobile_receiver.is_running() {
+                            if ui.button("Start Receiver").clicked() {
+                                if let Err(e) = self.mobile_receiver.start() {
+                                    self.mobile_receiver.status_message = format!("Start failed: {e}");
+                                }
+                            }
+                        } else {
+                            if ui.button("Stop Receiver").clicked() {
+                                self.mobile_receiver.stop();
+                            }
+                            if ui.button("Rotate Pairing Code").clicked() {
+                                self.mobile_receiver.rotate_code();
+                            }
+                        }
+                        if let Some(addr) = self.mobile_receiver.bound_addr() {
+                            ui.label(format!("Active: {addr}"));
+                        }
+                    });
+                    ui.label(&self.mobile_receiver.status_message);
+
+                    if let Some(offer) = self.mobile_receiver.current_offer() {
+                        ui.separator();
+                        ui.label(format!("Pairing Code (explicit approval required): {}", offer.pairing_code));
+                        let mut uri = offer.to_qr_uri();
+                        ui.horizontal(|ui| {
+                            ui.label("QR URI:");
+                            ui.add(egui::TextEdit::singleline(&mut uri).desired_width(520.0));
+                        });
+                    }
+                });
+
+                ui.add_space(6.0);
+                ui.group(|ui| {
+                    ui.strong("2. Pending Pairing Requests");
+                    let pending = self.mobile_receiver.pending_pairs();
+                    if pending.is_empty() {
+                        ui.label("No pending phone requests.");
+                    } else {
+                        for p in pending {
+                            ui.horizontal(|ui| {
+                                ui.label(format!("{} ({}) — id: {}", p.request.device_name, p.request.model, p.request.device_id));
+                                if ui.button("Approve").clicked() {
+                                    self.mobile_receiver.approve_device(&p.request.device_id);
+                                }
+                                if ui.button("Deny").clicked() {
+                                    self.mobile_receiver.deny_device(&p.request.device_id);
+                                }
+                            });
+                        }
+                    }
+                });
+
+                ui.add_space(6.0);
+                ui.group(|ui| {
+                    ui.strong("3. Trusted Devices");
+                    let trusted = self.mobile_receiver.trusted_devices();
+                    if trusted.is_empty() {
+                        ui.label("No paired phones yet.");
+                    } else {
+                        for d in trusted {
+                            ui.horizontal(|ui| {
+                                let state = if d.revoked { "REVOKED" } else { "TRUSTED" };
+                                ui.label(format!("{} [{state}] — {}", d.device_name, d.device_id));
+                                if !d.revoked && ui.button("Revoke").clicked() {
+                                    self.mobile_receiver.revoke_device(&d.device_id);
+                                }
+                            });
+                        }
+                    }
+                });
+
+                ui.add_space(6.0);
+                ui.group(|ui| {
+                    ui.strong("4. Offline .scancadcap.zip Package Import (USB / MTP)");
+                    ui.horizontal(|ui| {
+                        ui.label("Package path:");
+                        ui.text_edit_singleline(&mut self.mobile_receiver.offline_package_input);
+                        if ui.button("Verify & Import").clicked() {
+                            if let Err(e) = self.mobile_receiver.import_offline_package() {
+                                self.mobile_receiver.status_message = format!("Import rejected: {e}");
+                            }
+                        }
+                    });
+                    for p in &self.mobile_receiver.imported_from_package {
+                        ui.horizontal(|ui| {
+                            ui.label(p.display().to_string());
+                            if ui.button("Open in Calibrate").clicked() {
+                                self.calib_image_input = p.display().to_string();
+                                self.workspace.active_screen = ScreenView::CalibrationWizard;
+                            }
+                            if ui.button("Open in Digitize").clicked() {
+                                self.digitize_pgm_input = p.display().to_string();
+                                self.workspace.active_screen = ScreenView::DigitizeSegment;
+                            }
+                        });
+                    }
+                });
+
+                ui.add_space(6.0);
+                ui.group(|ui| {
+                    ui.strong("5. Received Transfers");
+                    let txs = self.mobile_receiver.received_transfers();
+                    if txs.is_empty() {
+                        ui.label("No wireless transfers received in this session.");
+                    } else {
+                        for tx in txs {
+                            ui.horizontal(|ui| {
+                                let short_sha: String = tx.sha256.chars().take(12).collect();
+                                ui.label(format!(
+                                    "{} — {} ({}) [{}] sha256:{short_sha}…",
+                                    tx.transfer_id, tx.piece_name, tx.kind, tx.calibration_status
+                                ));
+                                if ui.button("Calibrate").clicked() {
+                                    let target = tx.extracted_paths.first().unwrap_or(&tx.saved_path);
+                                    self.calib_image_input = target.display().to_string();
+                                    self.workspace.active_screen = ScreenView::CalibrationWizard;
+                                }
+                                if ui.button("Digitize").clicked() {
+                                    let target = tx.extracted_paths.first().unwrap_or(&tx.saved_path);
+                                    self.digitize_pgm_input = target.display().to_string();
+                                    self.workspace.active_screen = ScreenView::DigitizeSegment;
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        }
+
         fn render_about(&mut self, ui: &mut egui::Ui) {
             ui.heading(DISPLAY_LOCKUP);
             ui.label(format!("Publisher: {PUBLISHER}"));
@@ -4052,7 +4207,7 @@ pub mod gui {
         }
 
         #[test]
-        fn gui_renders_all_11_screens_headlessly_in_egui() {
+        fn gui_renders_all_12_screens_headlessly_in_egui() {
             let mut app = ScanCadApp::default();
             app.workspace
                 .open_tab("demo", build_synthetic_demo_project());
@@ -4069,6 +4224,7 @@ pub mod gui {
                 ScreenView::ExportQcGate,
                 ScreenView::RecoveryDiagnostics,
                 ScreenView::SettingsShortcuts,
+                ScreenView::MobileCapture,
                 ScreenView::About,
             ];
             for screen in screens {

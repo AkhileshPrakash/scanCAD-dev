@@ -121,13 +121,17 @@ fn write_polyline(out: &mut String, layer: &str, pts: &[WorldPointMm], closed: b
 }
 
 fn write_text(out: &mut String, layer: &str, pos: WorldPointMm, height: f64, text: &str) {
+    let safe_text: String = text
+        .chars()
+        .map(|ch| if ch.is_control() { ' ' } else { ch })
+        .collect();
     pair(out, 0, "TEXT");
     pair(out, 8, layer);
     pair(out, 10, &format!("{:.4}", pos.x));
     pair(out, 20, &format!("{:.4}", pos.y));
     pair(out, 30, "0.0000");
     pair(out, 40, &format!("{height:.4}"));
-    pair(out, 1, text);
+    pair(out, 1, &safe_text);
 }
 
 pub fn export_draft_dxf(project: &Project, dialect: DxfDialect) -> Result<DxfExportResult, String> {

@@ -12,6 +12,7 @@ use crate::schema::validate_relative_asset_path;
 
 const MAX_ARCHIVE_BYTES: u64 = 256 * 1024 * 1024;
 const MAX_ENTRY_BYTES: usize = 128 * 1024 * 1024;
+const MAX_ARCHIVE_ENTRIES: usize = 10_000;
 
 /// Standard IEEE 802.3 CRC-32 checksum.
 pub fn crc32(data: &[u8]) -> u32 {
@@ -133,6 +134,7 @@ pub fn read_zip_store(source: &Path) -> io::Result<Vec<ArchiveEntry>> {
     let bytes = fs::read(source)?;
     let mut cursor = 0usize;
     let mut entries = Vec::new();
+    let mut local_meta: Vec<(String, u16, u32, u32, u32)> = Vec::new();
     let mut seen_names = HashSet::new();
 
     while cursor + 4 <= bytes.len() {
@@ -145,10 +147,23 @@ pub fn read_zip_store(source: &Path) -> io::Result<Vec<ArchiveEntry>> {
         if sig == 0x0201_4B50 || sig == 0x0605_4B50 {
             break;
         }
+        if entries.len() >= MAX_ARCHIVE_ENTRIES {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                format!("ZIP archive exceeds maximum entry count ({MAX_ARCHIVE_ENTRIES})"),
+            ));
+        }
         if sig != 0x0403_4B50 || cursor + 30 > bytes.len() {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidData,
                 "Corrupt ZIP local header",
+            ));
+        }
+        let flags = u16::from_le_bytes([bytes[cursor + 6], bytes[cursor + 7]]);
+        if flags & 0x0009 != 0 {
+            return Err(io::Error::new(
+                io::ErrorKind::Unsupported,
+                "Encrypted or streaming data-descriptor ZIP entries are not supported",
             ));
         }
         let method = u16::from_le_bytes([bytes[cursor + 8], bytes[cursor + 9]]);
@@ -164,12 +179,25 @@ pub fn read_zip_store(source: &Path) -> io::Result<Vec<ArchiveEntry>> {
             bytes[cursor + 16],
             bytes[cursor + 17],
         ]);
-        let size = u32::from_le_bytes([
+        let comp_size = u32::from_le_bytes([
             bytes[cursor + 18],
             bytes[cursor + 19],
             bytes[cursor + 20],
             bytes[cursor + 21],
-        ]) as usize;
+        ]);
+        let uncomp_size = u32::from_le_bytes([
+            bytes[cursor + 22],
+            bytes[cursor + 23],
+            bytes[cursor + 24],
+            bytes[cursor + 25],
+        ]);
+        if comp_size != uncomp_size {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "ZIP STORE entry compressed and uncompressed sizes do not match",
+            ));
+        }
+        let size = comp_size as usize;
         if size > MAX_ENTRY_BYTES {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidData,
@@ -215,6 +243,7 @@ pub fn read_zip_store(source: &Path) -> io::Result<Vec<ArchiveEntry>> {
                 format!("CRC-32 mismatch for '{name}' (expected {expected_crc:#x}, got {actual_crc:#x})"),
             ));
         }
+        local_meta.push((name.clone(), method, expected_crc, comp_size, uncomp_size));
         entries.push(ArchiveEntry {
             relative_path: name,
             bytes: data,
@@ -238,13 +267,34 @@ pub fn read_zip_store(source: &Path) -> io::Result<Vec<ArchiveEntry>> {
                     "Truncated ZIP central directory header",
                 ));
             }
+            let cd_method = u16::from_le_bytes([bytes[cursor + 10], bytes[cursor + 11]]);
+            let cd_crc = u32::from_le_bytes([
+                bytes[cursor + 16],
+                bytes[cursor + 17],
+                bytes[cursor + 18],
+                bytes[cursor + 19],
+            ]);
+            let cd_comp = u32::from_le_bytes([
+                bytes[cursor + 20],
+                bytes[cursor + 21],
+                bytes[cursor + 22],
+                bytes[cursor + 23],
+            ]);
+            let cd_uncomp = u32::from_le_bytes([
+                bytes[cursor + 24],
+                bytes[cursor + 25],
+                bytes[cursor + 26],
+                bytes[cursor + 27],
+            ]);
             let fn_len = u16::from_le_bytes([bytes[cursor + 28], bytes[cursor + 29]]) as usize;
             let ex_len = u16::from_le_bytes([bytes[cursor + 30], bytes[cursor + 31]]) as usize;
             let cm_len = u16::from_le_bytes([bytes[cursor + 32], bytes[cursor + 33]]) as usize;
-            let next = cursor
+            let name_end = cursor
                 .checked_add(46)
                 .and_then(|v| v.checked_add(fn_len))
-                .and_then(|v| v.checked_add(ex_len))
+                .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "ZIP CD name overflow"))?;
+            let next = name_end
+                .checked_add(ex_len)
                 .and_then(|v| v.checked_add(cm_len))
                 .ok_or_else(|| {
                     io::Error::new(io::ErrorKind::InvalidData, "ZIP central header overflow")
@@ -253,6 +303,25 @@ pub fn read_zip_store(source: &Path) -> io::Result<Vec<ArchiveEntry>> {
                 return Err(io::Error::new(
                     io::ErrorKind::UnexpectedEof,
                     "Truncated ZIP central directory entry",
+                ));
+            }
+            let cd_name = std::str::from_utf8(&bytes[cursor + 46..name_end])
+                .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "Invalid UTF-8 CD entry name"))?;
+            let Some((l_name, l_method, l_crc, l_comp, l_uncomp)) = local_meta.get(cd_count) else {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    "ZIP central directory has more entries than local headers",
+                ));
+            };
+            if cd_name != l_name
+                || cd_method != *l_method
+                || cd_crc != *l_crc
+                || cd_comp != *l_comp
+                || cd_uncomp != *l_uncomp
+            {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    format!("ZIP central/local header mismatch for '{l_name}'"),
                 ));
             }
             cd_count += 1;
@@ -276,7 +345,10 @@ pub fn read_zip_store(source: &Path) -> io::Result<Vec<ArchiveEntry>> {
                     ),
                 ));
             }
-            let end = cursor + 22 + comment_len;
+            let end = cursor
+                .checked_add(22)
+                .and_then(|v| v.checked_add(comment_len))
+                .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "ZIP EOCD length overflow"))?;
             if end != bytes.len() {
                 return Err(io::Error::new(
                     io::ErrorKind::InvalidData,
@@ -292,7 +364,7 @@ pub fn read_zip_store(source: &Path) -> io::Result<Vec<ArchiveEntry>> {
         }
     }
 
-    if !entries.is_empty() && cd_count == 0 {
+    if !entries.is_empty() || cd_count != 0 {
         return Err(io::Error::new(
             io::ErrorKind::UnexpectedEof,
             "Missing ZIP End-of-Central-Directory record",

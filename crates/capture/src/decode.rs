@@ -205,6 +205,12 @@ pub fn parse_pgm_grayscale(bytes: &[u8]) -> Result<(u32, u32, Vec<u8>), String> 
             })
             .collect()
     } else {
+        if bytes.len().saturating_sub(pos) < count {
+            return Err(format!(
+                "Truncated PGM P2 data: need at least {count} bytes for {count} samples, got {}.",
+                bytes.len().saturating_sub(pos)
+            ));
+        }
         let mut out = Vec::with_capacity(count);
         for _ in 0..count {
             let tok = next_token(bytes, &mut pos).ok_or("Truncated PGM P2 pixel data.")?;

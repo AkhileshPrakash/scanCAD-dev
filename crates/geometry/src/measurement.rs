@@ -4,11 +4,13 @@ pub fn signed_area_mm2(points: &[WorldPointMm]) -> f64 {
     if points.len() < 3 {
         return 0.0;
     }
+    let ox = points[0].x;
+    let oy = points[0].y;
     let mut sum = 0.0;
     for i in 0..points.len() {
         let a = points[i];
         let b = points[(i + 1) % points.len()];
-        sum += a.x * b.y - b.x * a.y;
+        sum += (a.x - ox) * (b.y - oy) - (b.x - ox) * (a.y - oy);
     }
     sum * 0.5
 }
@@ -67,7 +69,11 @@ pub fn project_point_to_contour(
     if contour.len() < 2 {
         return None;
     }
-    let ccw = signed_area_mm2(contour) >= 0.0;
+    let ccw = if closed {
+        signed_area_mm2(contour) >= 0.0
+    } else {
+        true
+    };
     let seg_count = if closed {
         contour.len()
     } else {
@@ -115,7 +121,7 @@ pub fn segment_length_mm(segment: &Segment, cubic_steps: usize) -> f64 {
         Segment::Cubic {
             start, c1, c2, end, ..
         } => {
-            let steps = cubic_steps.max(8);
+            let steps = cubic_steps.max(32);
             let mut total = 0.0;
             let mut prev = *start;
             for i in 1..=steps {

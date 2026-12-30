@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">scanCAD Capture</string>
+    <string name="brand_byline">scanCAD Capture by Nexvora</string>
+    <string name="camera_permission_rationale">Camera access is required to photograph garment patterns offline on your device.</string>
+    <string name="uncalibrated_warning">UNCALIBRATED — Millimetre accuracy requires calibration target verification on scanCAD Desktop.</string>
+</resources>

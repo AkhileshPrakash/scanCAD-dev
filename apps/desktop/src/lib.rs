@@ -11,6 +11,7 @@ pub mod camera_live;
 pub mod canvas;
 pub mod export;
 pub mod grading;
+pub mod mobile_receiver;
 pub mod properties;
 pub mod ui_eframe;
 pub mod workspace;

@@ -10,25 +10,35 @@ pub fn parse_jpeg_exif_orientation(bytes: &[u8]) -> u8 {
         return 1;
     }
     let mut i = 2usize;
-    while i + 4 < bytes.len() {
-        if bytes[i] != 0xFF {
+    while i + 1 < bytes.len() {
+        while i < bytes.len() && bytes[i] == 0xFF {
+            i += 1;
+        }
+        if i >= bytes.len() {
             break;
         }
-        let marker = bytes[i + 1];
+        let marker = bytes[i];
+        i += 1;
         if marker == 0xDA || marker == 0xD9 {
             break;
         }
-        let seg_len = u16::from_be_bytes([bytes[i + 2], bytes[i + 3]]) as usize;
-        if seg_len < 2 || i + 2 + seg_len > bytes.len() {
+        if marker == 0x00 || marker == 0x01 || (0xD0..=0xD7).contains(&marker) {
+            continue;
+        }
+        if i + 2 > bytes.len() {
             break;
         }
-        if marker == 0xE1 && seg_len >= 16 && &bytes[i + 4..i + 10] == b"Exif\0\0" {
-            let tiff = &bytes[i + 10..i + 2 + seg_len];
+        let seg_len = u16::from_be_bytes([bytes[i], bytes[i + 1]]) as usize;
+        if seg_len < 2 || i + seg_len > bytes.len() {
+            break;
+        }
+        if marker == 0xE1 && seg_len >= 16 && &bytes[i + 2..i + 8] == b"Exif\0\0" {
+            let tiff = &bytes[i + 8..i + seg_len];
             if let Some(orient) = parse_tiff_orientation(tiff) {
                 return orient;
             }
         }
-        i += 2 + seg_len;
+        i += seg_len;
     }
     1
 }

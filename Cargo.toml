@@ -11,8 +11,12 @@ members = [
     "crates/geometry",
     "crates/apparel-dxf",
     "crates/pipeline",
+    "crates/camera-quality",
+    "crates/transfer-protocol",
+    "crates/mobile-core",
     "apps/cli",
     "apps/desktop",
+    "apps/android/rust-bridge",
 ]
 
 [workspace.package]

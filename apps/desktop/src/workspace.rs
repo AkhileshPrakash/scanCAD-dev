@@ -17,6 +17,7 @@ pub enum ScreenView {
     ExportQcGate,
     RecoveryDiagnostics,
     SettingsShortcuts,
+    MobileCapture,
     About,
 }
 
